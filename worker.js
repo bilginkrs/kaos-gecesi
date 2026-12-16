@@ -9,13 +9,22 @@ for(let l of quiz.trim().split(/\r?\n/)){
 
 function stage(r,s,d=0){r.s=s;r.rev++;r.start=Date.now();r.end=d?r.start+d*1000:0;r.a={}}
 function next(r){
- r.n++;r.p.forEach(p=>p.hit='');r.news=[]
+ r.n++;r.p.forEach(p=>p.hit='');r.news=[];r.mode=null;r.report=null;r.live={}
+ const mode= r.n>12 ? ['catch','pairs','sort','beat'][((r.n-13)%4)] : [null,'catch',null,'pairs','emoji','sort','friends',null,'beat','catch',null,'sort','pairs'][r.n]
+ if(mode && mode!=='emoji'){
+  r.mode=mode;r.seed=Math.floor(Math.random()*1e8)
+  if(mode==='friends'){
+   r.prompt=pick(['Kim yılbaşı geri sayımına uyuyakalır?','Kim yanlış partiye gidip orada arkadaş edinir?','Kim karaoke mikrofonunu sabaha kadar bırakmaz?','Kim bir yarışma programında sunucunun işini elinden alır?'])
+   stage(r,'friends',16)
+  }else stage(r,'brief',6)
+  return
+ }
  if(r.n===13){
  let ranks=[...new Set(r.p.map(p=>p.score))].sort((a,b)=>b-a)
  r.p.forEach(p=>p.steps=Math.max(0,3-ranks.indexOf(p.score)))
  stage(r,'final',7);return}
  if(r.n>12)return ask(r)
- if(r.n%4===0){r.q=r.mini.pop();r.opts=shuffle(r.q.slice(1));r.cat='Emoji sineması';stage(r,'ask',18);return}
+ if(mode==="emoji"){r.q=r.mini.pop();r.opts=shuffle(r.q.slice(1));r.cat='Emoji sineması';stage(r,'ask',18);return}
  r.opts=shuffle(Object.keys(r.deck).filter(c=>r.deck[c].length)).slice(0,3);stage(r,'vote',8)
 }
 function ask(r){
@@ -25,6 +34,24 @@ function ask(r){
 function advance(r){
  let a=Object.values(r.a)
  switch(r.s){
+ case 'brief':stage(r,'play',20);break
+ case 'friends':{
+  let votes=r.p.map(p=>a.filter(i=>i===p.i).length),top=Math.max(...votes)
+  let names=r.p.filter((p,i)=>votes[i]===top)
+  r.report=top?names.map(x=>x.name).join(' • ')+' · '+top+' oy':'Oy kullanılmadı'
+  r.p.forEach((p,i)=>{p.votes=votes[i];p.gain=names.some(x=>x.i===r.a[p.i])?600:0;p.score+=p.gain})
+  stage(r,'result',7);break}
+ case 'play':{
+  const points=p=>r.live[p.i]||0
+  let order=[...new Set(r.p.map(points))].sort((a,b)=>b-a)
+  for(let p of r.p){
+   p.gain=r.n>12?(points(p)?Math.max(1,3-order.indexOf(points(p))):0):points(p)
+   if(r.n>12)p.steps+=p.gain;else p.score+=p.gain
+  }
+  const leaders=[...r.p].sort((a,b)=>b.steps-a.steps||points(b)-points(a)||b.score-a.score)
+  if(leaders[0].steps>=10)r.winner=leaders[0].name
+  r.report=order[0]?r.p.filter(p=>points(p)===order[0]).map(p=>p.name).join(' • ')+' · '+order[0]+' puan':'Bu tur puan çıkmadı'
+  stage(r,'result',6);break}
  case 'vote':
  let count=x=>a.filter(y=>x===y).length
  r.cat=r.opts[shuffle([0,1,2]).sort((x,y)=>count(y)-count(x))[0]]
@@ -45,7 +72,7 @@ function advance(r){
  stage(r,'result',6);break
  case 'result':if(r.winner||r.n>=24){r.winner ||= [...r.p].sort((a,b)=>b.steps-a.steps||b.score-a.score)[0].name;stage(r,'done')}else next(r)
  }}
-function run(rooms,{id,code,cmd,v,name,rev}){
+function run(rooms,{progress,id,code,cmd,v,name,rev}){
  if(typeof id!=="string"||!/^[a-f0-9]{32}$/.test(id))throw Error('Kimlik geçersiz')
  if(cmd==='new'){
  if(rooms.has(code))throw Error('Tekrar dene')
@@ -62,14 +89,16 @@ function run(rooms,{id,code,cmd,v,name,rev}){
  if(host&&cmd==='reset'){stage(r,'lobby');r.n=0;r.winner=null;r.p.forEach(p=>Object.assign(p,{score:0,steps:0,gain:0,hit:''}))}
  if(host&&cmd==='start'&&r.s==='lobby'&&r.p.length>=2){
  r.deck=Object.fromEntries(Object.entries(bank).map(([k,v])=>[k,shuffle(v)]));r.mini=r.deck.Emoji;delete r.deck.Emoji;next(r)}
- if(r.end&&Date.now()>=r.end)advance(r)
+ if(r.end&&Date.now()>=r.end+(r.s==='play'?1200:0))advance(r)
+ if(r.s==='play'&&rev===r.rev&&me!=null&&Number.isInteger(progress)&&progress>=0&&progress<=1000)r.live[me]=progress
  if(cmd==='act'&&rev===r.rev&&me!=null&&r.a[me]==null&&Number.isInteger(v)&&v>=0){
+ if(r.s==='friends'&&r.p.some(p=>p.i===v))r.a[me]=v
  if(r.s==='attack'&&v<12&&v%6!==me||r.s==='vote'&&v<3)r.a[me]=v
  if(r.s==='ask'&&v<4)r.a[me]={v,time:Date.now()-r.start}
  if(Object.keys(r.a).length===r.p.length)r.end=Math.min(r.end,Date.now()+600)
  }
  let {p,s,n,opts,cat,news,winner}=r
- return {code,host,me,p,s,n,opts,cat,news,winner,rev:r.rev,left:r.end-Date.now(),question:r.q?.[0],answer:s==='result'?r.q[1]:null,locked:r.a[me]!=null,ready:Object.keys(r.a).length}
+ return {mode:r.mode,seed:r.seed,live:r.live,report:r.report,prompt:r.prompt,code,host,me,p,s,n,opts,cat,news,winner,rev:r.rev,left:r.end-Date.now(),question:r.q?.[0],answer:s==='result'&&!r.mode?r.q?.[1]:null,locked:r.a[me]!=null,ready:Object.keys(r.a).length}
 }
 export class Room {
  constructor(ctx){
@@ -83,10 +112,10 @@ export class Room {
    try{
     const map=new Map()
     if(this.state)map.set(this.state.code,this.state)
-    const before=this.state?.rev
+    const oldLive=JSON.stringify(this.state?.live);const before=this.state?.rev
     const result=run(map,data)
     this.state=map.get(data.code)
-    if(data.cmd!=='poll'||before!==result.rev){
+    if(data.cmd!=='poll'||before!==result.rev||oldLive!==JSON.stringify(result.live)){
      await this.ctx.storage.put('room',this.state)
      if(!before)await this.ctx.storage.setAlarm(Date.now()+86400000)
     }

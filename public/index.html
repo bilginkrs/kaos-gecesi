@@ -2,10 +2,10 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:white;text-align:center;font:700 18px system-ui;background:radial-gradient(ellipse at top,#692bc2,transparent 65%),linear-gradient(#180935,#29094b 75%,#091738) fixed;min-height:100vh}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,#fff9 1px,transparent 2px) 0 0/87px 87px,radial-gradient(circle,#ffdf8666 2px,transparent 3px) 0 0/131px 131px;animation:snow 15s linear infinite;z-index:-1}@keyframes snow{to{background-position:87px 261px,0 262px}}
 header{display:flex;align-items:center;justify-content:space-between;padding:12px 5%;font-size:13px;letter-spacing:2px;color:#ffe89c}main{width:min(94%,850px);margin:auto;padding:1vh 0 50px}h1{font:italic 1000 clamp(52px,11vw,104px)/.94 system-ui;letter-spacing:-.06em;color:#ffdf54;text-shadow:0 5px #eb6411,0 10px #94085a,0 15px 20px #12022d;transform:rotate(-5deg);margin:4vh 0}h1 span{color:white}h2{font-size:clamp(24px,4vw,44px);margin:20px auto;line-height:1.16}small,label{color:#bffdfb;font-size:14px}button,input{font:800 18px system-ui;border-radius:19px;padding:14px 17px;margin:6px 3px;max-width:95%;border:2px solid #ffffff55;touch-action:manipulation}button{color:#fff;background:linear-gradient(#955aff,#5923c3);box-shadow:0 5px #310b7a;cursor:pointer}button:active{transform:translateY(4px)}button:disabled{opacity:.34}.go,.selected{background:linear-gradient(#ffe780,#ffb318);color:#331042;box-shadow:0 5px #ce5428}input{text-align:center;color:#381560;width:210px}section{background:#190936cf;border:2px solid #ba91ff44;border-radius:28px;margin:16px auto;padding:14px;box-shadow:0 16px 40px #11032566}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.face{background-image:url(heroes.webp);background-size:300% 200%;display:inline-block;width:100%;aspect-ratio:2/3;border-radius:16px;vertical-align:middle}.hero{padding:0;width:100%;margin:0;overflow:hidden}.team{max-width:540px;margin:auto;display:flex;align-items:center;justify-content:center}.team i{width:31%;animation:bob 2s ease-in-out infinite}.team i:nth-child(2){width:36%;animation-delay:-1s}@keyframes bob{50%{transform:translateY(-8px)}}.row{display:flex;align-items:center;gap:10px;padding:5px;font-size:clamp(15px,2.5vw,24px)}.row i{width:42px}.row b{margin-left:auto;color:#ffdb57}.answers{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative}.answers button{width:100%;min-height:94px;margin:4px 0;overflow-wrap:anywhere}.answers button:nth-child(1){background:#ce235b}.answers button:nth-child(2){background:#125ec7}.answers button:nth-child(3){background:#08786f}.answers button:nth-child(4){background:#9036c7}#ice{position:absolute;inset:0;background:#bcfafff5;color:#204677;display:grid;place-content:center;font-size:24px;border-radius:20px;touch-action:manipulation}.spin{animation:spin 1.5s infinite alternate ease-in-out}@keyframes spin{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}#clock{color:#ffe072;font-size:28px}img{width:156px;border-radius:14px}#warn{color:#ffe072}header button{padding:6px;font-size:14px}progress{accent-color:#ffc91a;width:24%}@media(min-width:700px){.grid{grid-template-columns:repeat(6,1fr)}.answers button{font-size:26px;min-height:120px}.row i{width:50px}}
-</style>
+</style><link rel="stylesheet" href="/arena.css">
 <header>❄ 2027 • YILBAŞI <button id=sound onclick="audio()">♫ Ses aç</button></header>
 <div id=warn></div><main id=app></main>
-<script>
+<script src="/arena.js"></script><script>
 let ctx,on=false,k=0
 function tone(f,d=.5,g=.06){if(!ctx||!on)return;let o=ctx.createOscillator(),a=ctx.createGain();o.frequency.value=f;a.gain.value=g;a.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+d);o.connect(a).connect(ctx.destination);o.start();o.stop(ctx.currentTime+d)}
 function audio(){ctx ||= new AudioContext();ctx.resume();on=!on;sound.textContent=on?'♫ Sustur':'♫ Ses aç';tone(880)}
@@ -16,42 +16,45 @@ async function invite(){
  try{if(navigator.share)await navigator.share({title:'Kaos Gecesi',url:location.href})
  else{await navigator.clipboard.writeText(location.href);warn.textContent='Bağlantı kopyalandı'}}catch(e){if(e.name!=='AbortError')prompt('Oda bağlantısı',location.href)}
 }
-function home(){app.innerHTML='<h1>KAOS<br><span>GECESİ</span></h1><div class=team>'+face(1)+face(0)+face(2)+'</div><p>Bil, sabote et, zirveye çık!</p>'+btn('Oda oluştur','send(\'new\')','go')+'<section><input id=room inputmode=numeric maxlength=6 placeholder="Oda kodu">'+btn('Katıl','location.search=room.value')+'</section><small>2–6 oyuncu • Çevrim içi • v0.2</small>'}
+function home(){app.innerHTML='<h1>KAOS<br><span>GECESİ</span></h1><div class=team>'+face(1)+face(0)+face(2)+'</div><p>Yakala, eşleştir, ritmi tut!</p>'+btn('Oda oluştur','send(\'new\')','go')+'<section><input id=room inputmode=numeric maxlength=6 placeholder="Oda kodu">'+btn('Katıl','location.search=room.value')+'</section><small>2–6 oyuncu • Çevrim içi • v0.3</small>'}
 function choose(i){chosen=i;document.querySelectorAll('.hero').forEach((b,j)=>b.classList.toggle('selected',j===i))}
 function crack(){tone(250+ice*90);if(--ice===0)document.querySelector('#ice').remove();else document.querySelector('#ice').innerText='❄ '+ice+' kez dokun'}
 async function send(cmd='poll',v){
  if(busy){if(cmd!=='poll')setTimeout(()=>send(cmd,v),70);return}
  busy=true
  try{
- let r=await (await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd,id,code,v,rev,name:document.querySelector('#nick')?.value})})).json()
+ let r=await (await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({progress:arcade?.score,cmd,id,code,v,rev,name:document.querySelector('#nick')?.value})})).json()
  if(r.error){warn.textContent=r.error;if(cmd==='poll'&&r.error==='Oda bulunamadı'){code='';home()}return}
  if(cmd!=='poll'||warn.textContent.startsWith('Bağlantı'))warn.textContent=''
  if(cmd==='new'){code=r.code;history.replaceState(null,'','/?'+code)}
  until=Date.now()+r.left
  let signature=[r.rev,r.locked,r.me,r.p.map(p=>p.i).join('')].join('/')
  if(signature!==key){if(rev!==r.rev)tone(r.s==='done'?1200:660);rev=r.rev;render(r);key=signature}
- if(document.querySelector('#ready'))ready.textContent=r.ready+' / '+r.p.length+' hazır'
+ if(r.s==='play')raceUpdate(r);if(document.querySelector('#ready'))ready.textContent=r.ready+' / '+r.p.length+' hazır'
  }catch(e){warn.textContent='Bağlantı bekleniyor…';console.error(e)}finally{busy=false}
 }
 function render(r){
+ arcade=null;
  let {s,p,me,n,host,opts,locked}=r,m=p.find(x=>x.i===me),f=n>12,old=document.querySelector('#nick')?.value||''
- let board='<section>'+[...p].sort((a,b)=>b.steps-a.steps||b.score-a.score).map(x=>'<div class=row>'+face(x.i)+x.name+(x.i===me?' ★':'')+(f?'<progress max=10 value='+x.steps+'></progress>':'')+'<b>'+(f?x.steps+'/10':x.score)+'</b>'+(s==='result'?'<small>+'+x.gain+'</small>':'')+'</div>').join('')+'</section>'
+ let board='<section>'+[...p].sort((a,b)=>b.steps-a.steps||b.score-a.score).map(x=>'<div class=row>'+face(x.i)+x.name+(s==='result'&&r.mode==='friends'?' ('+x.votes+')':'')+(x.i===me?' ★':'')+(f?'<progress max=10 value='+x.steps+'></progress>':'')+'<b>'+(f?x.steps+'/10':x.score)+'</b>'+(s==='result'?'<small>+'+x.gain+'</small>':'')+'</div>').join('')+'</section>'
  let h='<small>'+(f?'FİNAL • '+(n-12)+'/12':'TUR '+n+'/12')+'</small> <span id=clock></span>',wait='<p id=ready></p>',can=m&&!locked
  if(s==='lobby'){
  h='<h2>Oda '+code+'</h2>'
  if(!m)h+='<input id=nick placeholder="Adın" maxlength=14><p>Karakterini seç</p><div class=grid>'+Array.from({length:6},(_,i)=>'<button class="hero" '+(p.some(x=>x.i===i)?'disabled':'')+' onclick="choose('+i+')">'+face(i)+'</button>').join('')+'</div><br>'+btn('Oyuna gir','send(\'join\',chosen)','go')
  if(host)h+='<section><button onclick="invite()">Davet bağlantısını paylaş</button><br>veya QR kodu okutun<p>'+[location.origin].map(ip=>'<img src="/qr?'+code+'"><br><small>'+ip+'/?'+code+'</small>').join('<br>')+'</p>'+(!m?'Ortak ekran olarak kalmak için karakter seçmeden başlat.<br>':'')+(p.length>=2?btn('Yarışmayı başlat','send(\'start\')','go'):'En az 2 oyuncu gerekli')+'</section>'
  h+='<p>'+p.length+'/6 oyuncu</p>'+board
- }else if(s==='vote')h+='<h2>Konu ne olsun?</h2>'+opts.map((x,i)=>btn(x,can?act(i):'')).join('')+wait
+ }else if(s==='brief'||s==='play'){h+=arena(r,m)}
+ else if(s==='friends')h+='<p>ARAMIZDA KİM?</p><h2>'+r.prompt+'</h2><small>En çok oy alanı tahmin et • +600</small><section class="grid">'+p.map(x=>btn(face(x.i)+x.name,can?act(x.i):'')).join('')+'</section>'+wait
+ else if(s==='vote')h+='<h2>Konu ne olsun?</h2>'+opts.map((x,i)=>btn(x,can?act(i):'')).join('')+wait
  else if(s==='attack')h+='<h2>'+r.cat+'</h2>❄️ Dört dokunuşla çözülür<br>🌀 Şıkları sallar'+(can?'<section>'+p.filter(x=>x!==m).map(x=>'<div class=row>'+face(x.i)+x.name+'<b>'+btn('❄️',act(x.i))+btn('🌀',act(x.i+6))+'</b></div>').join('')+'</section>':board)+wait
  else if(s==='show')h+='<h2>Kim kime ne yaptı?</h2>'+r.news.map(x=>'<p>'+x+'</p>').join('')+board
  else if(s==='ask'){ice=4;h+='<p>'+r.cat+'</p><h2>'+r.question+'</h2><section class="answers '+(can&&m.hit==='spin'?'spin':'')+'">'+opts.map((x,i)=>btn(x,can?act(i):'')).join('')+(can&&m.hit==='ice'?'<div id=ice onclick="crack()">❄️ Buzu kır • 4 kez dokun</div>':'')+'</section>'+wait}
- else if(s==='result')h+='<h2>✓ '+r.answer+'</h2>'+board
- else if(s==='final')h+='<h2>Son yarış!</h2>10 adıma ilk ulaşan kazanır. İlk iki doğruya 3 ve 2 adım, diğer doğrulara 1 adım. En fazla 12 soru.'+board
+ else if(s==='result')h+=(r.mode?'<p>★ '+(modes[r.mode]?.[0]||'Aramızda kim?')+'</p><h2>'+r.report:'<h2>✓ '+r.answer)+'</h2>'+board
+ else if(s==='final')h+='<h2>Son yarış!</h2>10 adıma ilk ulaşan kazanır. Her mini oyunda en yüksek puana 3, ikinciye 2, diğerlerine 1 adım. Eşit puanlar aynı adımı alır. Sıfır puan ilerletmez. En fazla 12 tur.'+board
  else h='<h1>🏆<br>'+r.winner+'</h1><h2>Gecenin şampiyonu</h2>'+board+(host?btn('Rövanş','send(\'reset\')','go'):'')
  if(locked)h+='<p>✓ Seçimin kaydedildi</p>'
  if(host&&s!=='lobby'&&s!=='done')h+='<br>'+btn('Lobiye dön','if(confirm(\'Puanlar sıfırlansın mı?\'))send(\'reset\')')
- app.innerHTML=h
+ app.innerHTML=h; if(s==='play'&&m)launch(r); if(s==='result'||s==='done')celebrate()
  if(document.querySelector('#nick')){nick.value=old;choose(chosen)}
  window.scrollTo(0,0)
 }

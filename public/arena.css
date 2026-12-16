@@ -1,0 +1,29 @@
+.brief{padding:6vh 18px;background:radial-gradient(ellipse at top,#8140dc,#17093d 90%);border:3px solid #ffd672}
+.brief div{font-size:100px;animation:bob .7s infinite alternate}
+.brief p{max-width:490px;margin:auto;line-height:1.6}
+#field{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;width:min(100%,390px,55vh);aspect-ratio:36/33;margin:auto;background:radial-gradient(ellipse at bottom,#4346b3,#140833 85%);border:3px solid #ae86ff;border-radius:26px;box-shadow:0 6px 0 #160832,inset 0 0 35px #995aff66}
+#field canvas{width:100%;height:100%}
+#points{font-size:24px;color:#ffde57;margin:10px}
+.pairs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px}
+.pairs button{font-size:clamp(18px,4vh,31px);margin:0;padding:0;transition:transform .14s;max-width:100%;box-shadow:0 2px #321059}
+.pairs .found{background:#0e817d;transform:scale(.88)}
+.pairs .turned{background:#ffdd69;color:#441563;transform:rotate(-3deg)}
+.tile{position:absolute;top:9%;left:16%;width:68%;height:57%;background:linear-gradient(#fff,#ffdc91);box-shadow:0 7px #ff8b2e;display:grid;place-items:center;color:#321044;border-radius:22px;font-size:clamp(19px,6vw,30px);cursor:grab}
+.arrows{position:absolute;bottom:4%;width:100%;display:flex;justify-content:center}
+.arrows button{padding:11px 4px;width:46%;font-size:16px}
+.arrows button:first-child{background:#12797d}
+.target{position:absolute;left:31%;top:27%;width:38%;aspect-ratio:1;border:6px solid #4efdda;border-radius:50%;display:grid;place-items:center;font-size:50px;box-shadow:0 0 24px #41ffdc99}
+.target i{position:absolute;inset:-6px;border:5px solid gold;border-radius:50%;box-shadow:0 0 12px gold}
+#field strong{position:absolute;bottom:6%;left:0;width:100%}
+.lane{display:flex;align-items:center;gap:12px;margin:9px 0;background:#13092c99;padding:6px;border-radius:14px}
+.lane label{width:19%;overflow:hidden;text-overflow:ellipsis;font-size:clamp(12px,2vw,20px)}
+.lane>div{flex:1;margin-right:53px;height:6px;background:#a782fa66}
+.lane span{position:relative;display:block;width:48px;transition:left .45s;transform:translateY(-50%);top:50%}
+.lane b{width:55px;color:gold}
+.lane{height:76px}
+.compact .lane{height:34px;margin:3px}
+.compact span{width:23px}
+.compact .lane>div{margin-right:23px}
+.compact label{font-size:13px;width:27%}
+.grid button:not(.hero){padding:4px;overflow-wrap:anywhere;font-size:14px}
+@media(max-width:600px){main:has(#field) h2{font-size:21px;margin:7px}header{padding:5px 4%}}
