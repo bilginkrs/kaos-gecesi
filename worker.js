@@ -9,20 +9,20 @@ for(let l of quiz.trim().split(/\r?\n/)){
 
 function stage(r,s,d=0){r.s=s;r.rev++;r.start=Date.now();r.end=d?r.start+d*1000:0;r.a={}}
 function next(r){
- r.n++;r.p.forEach(p=>p.hit='');r.news=[];r.mode=null;r.report=null;r.live={}
+ r.n++;r.votes={};r.p.forEach(p=>p.hit='');r.shots=[];r.news=[];r.mode=null;r.report=null;r.live={}
  const mode= r.n>12 ? ['catch','pairs','sort','beat'][((r.n-13)%4)] : [null,'catch',null,'pairs','emoji','sort','friends',null,'beat','catch',null,'sort','pairs'][r.n]
  if(mode && mode!=='emoji'){
   r.mode=mode;r.seed=Math.floor(Math.random()*1e8)
+ if(r.n===13){
+ let ranks=[...new Set(r.p.map(p=>p.score))].sort((a,b)=>b-a)
+ r.p.forEach(p=>p.steps=Math.max(0,3-ranks.indexOf(p.score)))
+ stage(r,'final',7);return}
   if(mode==='friends'){
    r.prompt=pick(['Kim yılbaşı geri sayımına uyuyakalır?','Kim yanlış partiye gidip orada arkadaş edinir?','Kim karaoke mikrofonunu sabaha kadar bırakmaz?','Kim bir yarışma programında sunucunun işini elinden alır?'])
    stage(r,'friends',16)
   }else stage(r,'brief',6)
   return
  }
- if(r.n===13){
- let ranks=[...new Set(r.p.map(p=>p.score))].sort((a,b)=>b-a)
- r.p.forEach(p=>p.steps=Math.max(0,3-ranks.indexOf(p.score)))
- stage(r,'final',7);return}
  if(r.n>12)return ask(r)
  if(mode==="emoji"){r.q=r.mini.pop();r.opts=shuffle(r.q.slice(1));r.cat='Emoji sineması';stage(r,'ask',18);return}
  r.opts=shuffle(Object.keys(r.deck).filter(c=>r.deck[c].length)).slice(0,3);stage(r,'vote',8)
@@ -55,15 +55,18 @@ function advance(r){
  case 'vote':
  let count=x=>a.filter(y=>x===y).length
  r.cat=r.opts[shuffle([0,1,2]).sort((x,y)=>count(y)-count(x))[0]]
- stage(r,'attack',10);break
+ r.votes={...r.a};stage(r,'door',3);break
+ case 'door':stage(r,'attack',10);break
+ case 'intro':next(r);break
  case 'attack':
  for(let p of shuffle(r.p)){
  let v=r.a[p.i];if(v==null)continue
  let t=r.p.find(x=>x.i===v%6)
- if(t&&!t.hit){t.hit=v<6?'ice':'spin';r.news.push(p.name+' '+(v<6?'❄️':'🌀')+' → '+t.name)}
+ if(t&&!t.hit){t.hit=v<6?'ice':'spin';r.shots.push([p.i,t.i,v<6]);r.news.push(p.name+' '+(v<6?'❄️':'🌀')+' → '+t.name)}
  }
- stage(r,'show',4);break
- case 'show':case 'final':ask(r);break
+ stage(r,'show',5);break
+ case 'show':ask(r);break
+ case 'final':stage(r,'brief',5);break
  case 'ask':
  let ok=r.p.filter(p=>r.opts[r.a[p.i]?.v]===r.q[1]).sort((x,y)=>r.a[x.i].time-r.a[y.i].time)
  r.p.forEach(p=>{let j=ok.indexOf(p);p.gain=j<0?0:r.n>12?Math.max(1,3-j):1000-50*Math.min(12,Math.floor(r.a[p.i].time/1000))
@@ -88,17 +91,17 @@ function run(rooms,{progress,id,code,cmd,v,name,rev}){
  }
  if(host&&cmd==='reset'){stage(r,'lobby');r.n=0;r.winner=null;r.p.forEach(p=>Object.assign(p,{score:0,steps:0,gain:0,hit:''}))}
  if(host&&cmd==='start'&&r.s==='lobby'&&r.p.length>=2){
- r.deck=Object.fromEntries(Object.entries(bank).map(([k,v])=>[k,shuffle(v)]));r.mini=r.deck.Emoji;delete r.deck.Emoji;next(r)}
+ r.deck=Object.fromEntries(Object.entries(bank).map(([k,v])=>[k,shuffle(v)]));r.mini=r.deck.Emoji;delete r.deck.Emoji;stage(r,'intro',4)}
  if(r.end&&Date.now()>=r.end+(r.s==='play'?1200:0))advance(r)
  if(r.s==='play'&&rev===r.rev&&me!=null&&Number.isInteger(progress)&&progress>=0&&progress<=1000)r.live[me]=progress
  if(cmd==='act'&&rev===r.rev&&me!=null&&r.a[me]==null&&Number.isInteger(v)&&v>=0){
  if(r.s==='friends'&&r.p.some(p=>p.i===v))r.a[me]=v
  if(r.s==='attack'&&v<12&&v%6!==me||r.s==='vote'&&v<3)r.a[me]=v
  if(r.s==='ask'&&v<4)r.a[me]={v,time:Date.now()-r.start}
- if(Object.keys(r.a).length===r.p.length)r.end=Math.min(r.end,Date.now()+600)
+ if(Object.keys(r.a).length===r.p.length)r.end=Math.min(r.end,Date.now()+(r.s==='vote'?1700:850))
  }
  let {p,s,n,opts,cat,news,winner}=r
- return {mode:r.mode,seed:r.seed,live:r.live,report:r.report,prompt:r.prompt,code,host,me,p,s,n,opts,cat,news,winner,rev:r.rev,left:r.end-Date.now(),question:r.q?.[0],answer:s==='result'&&!r.mode?r.q?.[1]:null,locked:r.a[me]!=null,ready:Object.keys(r.a).length}
+ return {shots:r.shots,votes:s==="vote"?r.a:s==="door"?r.votes:null,answered:Object.keys(r.a).map(Number),mode:r.mode,seed:r.seed,live:r.live,report:r.report,prompt:r.prompt,code,host,me,p,s,n,opts,cat,news,winner,rev:r.rev,left:r.end-Date.now(),question:r.q?.[0],answer:s==='result'&&!r.mode?r.q?.[1]:null,locked:r.a[me]!=null,ready:Object.keys(r.a).length}
 }
 export class Room {
  constructor(ctx){

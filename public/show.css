@@ -1,0 +1,81 @@
+body{--hue:260;background:radial-gradient(ellipse at 50% 40%,hsl(var(--hue) 79% 44%),hsl(var(--hue) 74% 16%) 82%) fixed}
+main{max-width:1000px;width:min(95%,1000px)}
+.stage{position:relative;isolation:isolate;overflow:hidden;height:clamp(165px,31vh,310px);margin:10px auto 18px;border-radius:26px;background:linear-gradient(#160e49aa,hsl(var(--hue) 85% 61%));box-shadow:0 6px #210939,inset 0 0 0 2px #ffffff44}
+.village,.lights,.cast{position:absolute;inset:0}
+.village svg{position:absolute;inset:auto 0 0;width:100%;height:78%}
+.lights{background:radial-gradient(ellipse at top,#fff6,transparent 70%);pointer-events:none}
+.lights:before,.lights:after{content:'';position:absolute;top:-5%;height:120%;width:25%;left:5%;clip-path:polygon(48% 0,52% 0,100% 100%,0 100%);background:linear-gradient(#fff9,#fff0);transform-origin:center top;animation:sweep 4s ease-in-out infinite alternate}
+.lights:after{left:70%;animation-delay:-4s}
+.cast{inset:0 2% 0}
+.actor{position:absolute;left:calc((var(--j) + .5)*100%/var(--count));bottom:5%;width:min(calc(98% / var(--count)),19vh,180px);transform:translateX(-50%);text-align:center;transition:bottom .75s,width .75s,left .85s cubic-bezier(.2,.7,.3,1);animation:enter .62s backwards;animation-delay:calc(var(--j)*60ms)}
+.actor:before{content:'';position:absolute;bottom:17%;height:9%;left:9%;right:9%;background:#0e0529a8;border-radius:50%;z-index:-1}
+.actor b{display:block;font-size:clamp(10px,1.6vw,18px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:white;text-shadow:0 1px 3px #240629;background:#170944da;padding:3px;border-radius:10px}
+.actor strong{position:absolute;top:-3%;left:50%;transform:translateX(-50%);background:#ffda46;color:#431037;padding:2px 5px;border-radius:20px;font-size:clamp(10px,1.5vw,17px)}
+.doll{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 3px 1px #15063155)}
+.doll g:not([transform]){transform-box:fill-box}
+.trunk,.noggin{transform-origin:50% 95%;animation:sway 1.6s ease-in-out var(--delay) infinite alternate}
+.noggin{animation-duration:1s}
+.arm{transform-origin:12% 18%;animation:wave 1.2s ease-in-out var(--delay) infinite alternate}
+.eye{transform-origin:center;animation:blink 3.7s var(--delay) infinite}
+.frown,.sad .smile{display:none}.sad .frown{display:block}
+.sad .noggin{animation:none;transform:translateY(7px) rotate(-9deg)}
+.sad .arm{animation:none;transform:rotate(31deg)}
+.cheer .arm,.readyActor .arm,.hero.selected .arm,.actor:hover .arm{animation:hooray .35s infinite alternate}
+.cheer .doll,.hero.selected .doll,.actor:hover .doll{animation:jump .72s infinite}
+.run .leg,.track .leg,.lane .leg{transform-origin:50% 0;animation:stride .19s 5 alternate}
+.run .doll{animation:hop .22s 4}
+.run .arm{animation:wave .16s 5 alternate}
+.readyActor b{background:#047764}.readyActor b:before{content:'✓ '}
+.shot{position:absolute;opacity:0;transform:translateX(-50%);font-size:clamp(24px,5vw,62px);filter:drop-shadow(0 0 7px cyan)}
+.frost .doll{filter:brightness(1.5) hue-rotate(130deg);animation:shiver .12s infinite alternate}
+.frost:after{content:'❄';position:absolute;inset:5% 0 18%;border:3px solid #9fffff;background:#7feaff99;color:white;border-radius:15px;display:grid;place-items:center;font-size:36px}
+.twist .doll{animation:whirl .7s ease-in-out 3}
+.doorway{display:flex;gap:2%;justify-content:center;position:relative;z-index:2}
+.doorway button{width:30%;border-radius:70px 70px 9px 9px;min-height:clamp(90px,16vh,160px);font-size:clamp(13px,2vw,21px);margin:0;padding:25px 4px 12px;border:4px solid #ffd871;box-shadow:inset 0 0 0 4px #381c65,0 0 12px #ffbc4388;background:linear-gradient(90deg,#8b237e,#e54c88,#8b237e);animation:rise .42s ease-out}
+.doorway button:nth-child(2){filter:hue-rotate(255deg)}.doorway button:last-child{filter:hue-rotate(118deg)}
+.doorway button:before{content:'✦';display:block;color:#ffea89;font-size:25px}
+.summit{background:#1b083f99;padding:9px 12px;border-radius:24px}
+.summit>div{display:flex;align-items:center;height:clamp(44px,8vh,82px);gap:5%}
+.summit label{width:19%;overflow:hidden;text-overflow:ellipsis}
+.track{flex:1;position:relative;height:14px;background:repeating-linear-gradient(90deg,#ffc74a 0 8%,#e17739 8% 10%);border-radius:12px;margin-right:6%}
+.track:after{content:'🏁';position:absolute;right:-18px;bottom:2px}
+.track i{position:absolute;top:40%;transform:translate(-50%,-65%);width:clamp(36px,6vh,68px);z-index:1}
+.hero{background:radial-gradient(#7357bf,#261451);padding:4px}.hero.selected{background:radial-gradient(#ffdd85,#ac4b10);border-color:gold}
+.row .doll{width:42px;flex:none}.lane .doll{animation:hop .75s infinite}
+.grid .doll{max-height:15vh}
+body:not([data-scene=lobby]) main>h2, .answers button,.brief,.row{animation:rise .35s ease-out}
+body[data-scene=intro] .actor{animation:parade 1.3s backwards;animation-delay:calc(var(--j)*.15s)}
+body[data-scene=intro] .leg{animation:stride .17s 9 alternate;transform-origin:top}
+body[data-scene=done] .actor.cheer{width:min(34%,24vh);z-index:3}
+body[data-scene=done] h1{font-size:clamp(34px,7vw,75px);overflow-wrap:anywhere}
+body[data-scene=show] p{margin:6px;font-size:16px}
+body[data-scene=brief] .brief{padding:15px}body[data-scene=brief] .brief div{font-size:56px}
+body[data-scene=ask] .stage,body[data-scene=lobby] .stage{height:clamp(124px,23vh,220px)}
+body[data-scene=ask] .actor,body[data-scene=lobby] .actor{max-width:13vh}
+body[data-scene=ask] .answers{padding:7px}
+body[data-scene=ask] .answers button{min-height:clamp(68px,11vh,118px)}
+body[data-scene=ask] p{margin:8px}
+body[data-scene=result] .actor{max-width:16vh}
+@keyframes enter{from{bottom:65%;opacity:0}}
+@keyframes sweep{from{transform:rotate(-27deg)}to{transform:rotate(26deg)}}
+@keyframes rise{from{opacity:.2;translate:0 15px}}
+@keyframes parade{from{left:-20%}}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-2px)}}
+@keyframes wave{from{transform:rotate(11deg)}to{transform:rotate(-30deg)}}
+@keyframes hooray{from{transform:rotate(-83deg)}to{transform:rotate(-113deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.05)}}
+@keyframes jump{0%,100%{transform:translateY(0)}42%{transform:translateY(-15%) rotate(6deg)}}
+@keyframes stride{from{transform:rotate(-27deg)}to{transform:rotate(24deg)}}
+@keyframes hop{50%{transform:translateY(-6%)}}
+@keyframes shiver{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@keyframes whirl{50%{transform:translateY(-15%) rotate(360deg)}100%{transform:rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+.doorway .closed{opacity:.4}
+.doorway .opening{animation:openDoor 2.5s forwards;transform-origin:left;box-shadow:0 0 50px #ffe048}
+@keyframes openDoor{40%,100%{transform:perspective(450px) rotateY(-47deg);background:#fffac2;color:#2e104c}}
+body[data-scene=door] .actor{animation:through 1.8s .3s forwards}
+@keyframes through{to{bottom:86%;opacity:0;scale:.5}}
+body[data-scene=play] .stage{height:21vh}
+body[data-scene=play] .actor{max-width:12vh}
+body[data-scene=play] .doll{animation:hop .55s var(--delay) infinite}
+#clock{display:inline-block} .doorway button:disabled{opacity:1} .lane span .doll{max-height:65px}
