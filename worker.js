@@ -8,9 +8,68 @@ for(let l of quiz.trim().split(/\r?\n/)){
 }
 
 function stage(r,s,d=0){r.s=s;r.rev++;r.start=Date.now();r.end=d?r.start+d*1000:0;r.a={}}
+function icy(r){return r&&r.mode==='snow'&&r.s==='play'}
+function prepareSnow(r){
+ const people=r.p.map((p,j)=>{
+  let a=2*Math.PI*j/r.p.length
+  return {i:p.i,x:500+350*Math.cos(a),y:250+158*Math.sin(a),dx:0,dy:0,last:0,jump:0,hit:0,shot:0}
+ })
+ r.icefield={people,balls:[],time:r.start}
+}
+function moveSnow(r,now){
+ if(!icy(r))return
+ const f=r.icefield,stop=Math.min(now,r.end)
+ if(stop-f.time>1500)f.time=stop-1500
+ while(f.time<stop){
+  let dt=Math.min(25,stop-f.time);f.time+=dt
+  for(let p of f.people){
+   if(f.time-p.last>460)continue
+   p.x=Math.max(70,Math.min(930,p.x+p.dx*dt*.29))
+   p.y=Math.max(76,Math.min(428,p.y+p.dy*dt*.29))
+  }
+  f.balls=f.balls.filter(b=>{
+   b.x+=b.dx*dt*.68;b.y+=b.dy*dt*.68
+   if(b.x<0||b.x>1000||b.y<0||b.y>500)return false
+   for(let p of f.people){
+    if(p.i===b.i||p.jump>f.time||p.hit>f.time)continue
+    if(Math.hypot(p.x-b.x,p.y-b.y)<36){
+     p.hit=f.time+650
+     r.live[b.i]=Math.min(1000,(r.live[b.i]||0)+100)
+     return false
+    }
+   }
+   return true
+  })
+ }
+}
+function control(r,i,v){
+ if(!icy(r)||!Array.isArray(v)||v.length!==6||!v.every(Number.isFinite))return
+ const now=Date.now(),f=r.icefield,p=f.people.find(x=>x.i===i)
+ if(!p||now>=r.end)return
+ moveSnow(r,now)
+ let [x,y,ax,ay,fire,jump]=v
+ let n=Math.max(1,Math.hypot(x,y))
+ p.dx=x/n;p.dy=y/n;p.last=now
+ if(jump&&now>=p.jump+1200)p.jump=now+650
+ if(fire&&now>=p.shot+650){
+  if(Math.hypot(ax,ay)<.15){
+   const distance=q=>Math.hypot(q.x-p.x,q.y-p.y)
+   const target=f.people.filter(q=>q!==p).sort((a,b)=>distance(a)-distance(b))[0]
+   ax=target.x-p.x;ay=target.y-p.y
+  }
+  n=Math.hypot(ax,ay)||1
+  f.balls.push({i,x:p.x,y:p.y,dx:ax/n,dy:ay/n})
+  p.shot=now
+ }
+}
+function iceFrame(r){
+ const f=r.icefield,now=Date.now()
+ return {at:now,players:f.people.map(p=>[p.i,Math.round(p.x),Math.round(p.y),p.jump-now,p.hit-now,r.live[p.i]||0,p.shot+650-now,p.jump+1200-now]),balls:f.balls.map(b=>[Math.round(b.x),Math.round(b.y)])}
+}
+
 function next(r){
  r.n++;r.votes={};r.p.forEach(p=>p.hit='');r.shots=[];r.news=[];r.mode=null;r.report=null;r.live={}
- const mode= r.n>12 ? ['catch','pairs','sort','beat'][((r.n-13)%4)] : [null,'catch',null,'pairs','emoji','sort','friends',null,'beat','catch',null,'sort','pairs'][r.n]
+ const mode= r.n===1&&r.screen==='tv'?'snow':r.n>12 ? ['catch','pairs','sort','beat'][((r.n-13)%4)] : [null,'catch',null,'pairs','emoji','sort','friends',null,'beat','catch',null,'sort','pairs'][r.n]
  if(mode && mode!=='emoji'){
   r.mode=mode;r.seed=Math.floor(Math.random()*1e8)
  if(r.n===13){
@@ -20,7 +79,7 @@ function next(r){
   if(mode==='friends'){
    r.prompt=pick(['Kim yılbaşı geri sayımına uyuyakalır?','Kim yanlış partiye gidip orada arkadaş edinir?','Kim karaoke mikrofonunu sabaha kadar bırakmaz?','Kim bir yarışma programında sunucunun işini elinden alır?'])
    stage(r,'friends',16)
-  }else stage(r,'brief',6)
+  }else stage(r,'brief',r.mode==='snow'?9:6)
   return
  }
  if(r.n>12)return ask(r)
@@ -34,7 +93,7 @@ function ask(r){
 function advance(r){
  let a=Object.values(r.a)
  switch(r.s){
- case 'brief':stage(r,'play',20);break
+ case 'brief':stage(r,'play',r.mode==='snow'?30:20);if(icy(r))prepareSnow(r);break
  case 'friends':{
   let votes=r.p.map(p=>a.filter(i=>i===p.i).length),top=Math.max(...votes)
   let names=r.p.filter((p,i)=>votes[i]===top)
@@ -93,8 +152,10 @@ function run(rooms,{progress,id,code,cmd,v,name,rev}){
  if(host&&cmd==='reset'){stage(r,'lobby');r.n=0;r.winner=null;r.p.forEach(p=>Object.assign(p,{score:0,steps:0,gain:0,hit:''}))}
  if((host||r.screen==='tv'&&me!=null&&me===r.p[0]?.i)&&(r.screen!=='phone'||me!=null)&&cmd==='start'&&r.s==='lobby'&&r.p.length>=2){
  r.deck=Object.fromEntries(Object.entries(bank).map(([k,v])=>[k,shuffle(v)]));r.mini=r.deck.Emoji;delete r.deck.Emoji;stage(r,'intro',4)}
+ if(icy(r))moveSnow(r,Date.now())
  if(r.end&&Date.now()>=r.end+(r.s==='play'?1200:0))advance(r)
- if(r.s==='play'&&rev===r.rev&&me!=null&&Number.isInteger(progress)&&progress>=0&&progress<=1000)r.live[me]=progress
+ if(cmd==='control'&&rev===r.rev)control(r,me,v)
+ if(r.mode!=='snow'&&r.s==='play'&&rev===r.rev&&me!=null&&Number.isInteger(progress)&&progress>=0&&progress<=1000)r.live[me]=progress
  if(cmd==='act'&&rev===r.rev&&me!=null&&r.a[me]==null&&Number.isInteger(v)&&v>=0){
  if(r.s==='friends'&&r.p.some(p=>p.i===v))r.a[me]=v
  if(r.s==='attack'&&v<12&&v%6!==me||r.s==='vote'&&v<3)r.a[me]=v
@@ -105,12 +166,22 @@ function run(rooms,{progress,id,code,cmd,v,name,rev}){
 }
 function snapshot(r,id){
  let {p,s,n,opts,cat,news,winner,code}=r,host=id===r.host,me=r.keys[id]
- return {screen:r.screen||'legacy',seq:r.seq||0,shots:r.shots,votes:s==="vote"?r.a:s==="door"?r.votes:null,answered:Object.keys(r.a).map(Number),mode:r.mode,seed:r.seed,live:r.live,report:r.report,prompt:r.prompt,code,host,me,p,s,n,opts,cat,news,winner,rev:r.rev,left:r.end-Date.now(),question:r.q?.[0],answer:s==='result'&&!r.mode?r.q?.[1]:null,locked:r.a[me]!=null,ready:Object.keys(r.a).length}
+ return {iceFrame:icy(r)?iceFrame(r):undefined,screen:r.screen||'legacy',seq:r.seq||0,shots:r.shots,votes:s==="vote"?r.a:s==="door"?r.votes:null,answered:Object.keys(r.a).map(Number),mode:r.mode,seed:r.seed,live:r.live,report:r.report,prompt:r.prompt,code,host,me,p,s,n,opts,cat,news,winner,rev:r.rev,left:r.end-Date.now(),question:r.q?.[0],answer:s==='result'&&!r.mode?r.q?.[1]:null,locked:r.a[me]!=null,ready:Object.keys(r.a).length}
 }
 export class Room {
  constructor(ctx){
   this.ctx=ctx
   ctx.blockConcurrencyWhile(async()=>{this.state=await ctx.storage.get('room')})
+ }
+ tick(){
+  if(this.timer||!icy(this.state))return
+  this.timer=setInterval(()=>{
+   const r=this.state
+   if(!icy(r)||Date.now()>r.end+500){clearInterval(this.timer);this.timer=null;return}
+   moveSnow(r,Date.now())
+   const packet=JSON.stringify({frame:iceFrame(r),rev:r.rev})
+   for(const w of this.ctx.getWebSockets())try{if(w.deserializeAttachment())w.send(packet)}catch{}
+  },90)
  }
  async alarm(){
   const r=this.state
@@ -118,6 +189,7 @@ export class Room {
    for(const w of this.ctx.getWebSockets())w.close(1000,'expired')
    this.state=null;await this.ctx.storage.deleteAll();return
   }
+  moveSnow(r,Date.now())
   if(r.end&&Date.now()>=deadline(r))advance(r)
   await this.save(true)
   this.broadcast()
@@ -133,6 +205,7 @@ export class Room {
   try{w.send(JSON.stringify(snapshot(this.state,id)))}catch{}
  }
  broadcast(){
+  this.tick()
   for(const w of this.ctx.getWebSockets()){
    const id=w.deserializeAttachment()
    if(id)this.send(w,id)
@@ -149,6 +222,8 @@ export class Room {
    const next=this.state
    if(w)w.serializeAttachment(data.id)
    const changed=oldRev!==next.rev||oldEnd!==next.end||!next.expires
+   if(icy(next))this.tick()
+   if(!changed&&data.cmd==='control')return snapshot(next,data.id)
    if(changed||data.cmd!=='poll'||oldLive!==next.live?.[next.keys[data.id]]){
     await this.save(changed)
     this.broadcast()
@@ -162,6 +237,10 @@ export class Room {
   let d
   try{d=JSON.parse(msg)}catch{return w.close(1007,'invalid')}
   if(!this.state||!d||typeof d!=='object'||d.cmd==='new')return w.close(1008,'invalid')
+  if(d.cmd==='control'&&w.deserializeAttachment()){
+   if(d.rev===this.state.rev)control(this.state,this.state.keys[w.deserializeAttachment()],d.v)
+   this.tick();return
+  }
   const result=await this.apply({...d,id:w.deserializeAttachment()||d.id,code:this.state.code},w)
   if(result.error)w.send(JSON.stringify(result))
  }

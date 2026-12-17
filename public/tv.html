@@ -20,7 +20,7 @@ h2{font-size:5vh;margin:2vh auto;line-height:1.2}
 button,a{display:inline-block;color:#fff;background:#462577;border:2px solid white;padding:1.5vh 2vw;border-radius:2vh;text-decoration:none;font-size:2.7vh;margin:1vh}
 button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
 #note{color:#ffc974}#status{color:#cefdff;font-size:2.5vh}
-</style></head><body>
+</style><link rel="stylesheet" href="/snow.css"><script src="/snow.js"></script></head><body>
 <header>✦ KAOS GECESİ • TV <span id="room"></span></header>
 <main><div id="note"></div><div id="title"><h1>Kaos Gecesi</h1>Oda açılıyor…</div>
 <noscript>Bu tarayıcıda JavaScript kapalı. Oyun için JavaScript'i etkinleştir.</noscript>
@@ -34,12 +34,13 @@ button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
  function title(v){html('title',v)}
  function timer(){if(el('sec'))el('sec').textContent=Math.max(0,Math.ceil((until-Date.now())/1000))+' sn'}
  function view(r){
+  if(r.frame){if(r.rev===rev)Snow.frame(r.frame);return}
   if(r.error){el('note').textContent=r.error;retry();return}
   if(r.seq<seq)return
   seq=r.seq;rev=r.rev;code=r.code;until=Date.now()+r.left
   el('room').textContent='ODA '+code
   el('note').textContent=''
-  var p=r.p,s=r.s,game={catch:'Hediye yağmuru',pairs:'İkiz avı',sort:'Paket ekspresi',beat:'Çan zamanı',friends:'Aramızda kim?'}[r.mode]
+  var p=r.p,s=r.s,game={snow:'Kartopu savaşı',catch:'Hediye yağmuru',pairs:'İkiz avı',sort:'Paket ekspresi',beat:'Çan zamanı',friends:'Aramızda kim?'}[r.mode]
   var sig=rev+'-'+p.length,final=r.n>12
   if(sig!==key){
    key=sig
@@ -52,6 +53,7 @@ button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
    else if(s==='door'||s==='attack')t+='<h1>'+r.cat+'</h1>'+(s==='attack'?'Telefonundan hedefini seç!':'Kapı açılıyor!')
    else if(s==='show')t+='<h2>Kim kime ne yaptı?</h2>'+r.news.join(' • ')
    else if(s==='friends')t+='<h2>'+r.prompt+'</h2>Telefonundan oy ver'
+   else if(s==='play'&&r.mode==='snow')t+=Snow.field(r)
    else if(s==='brief'||s==='play')t+='<h1>'+game+'</h1>'+(s==='brief'?'Hazırlan, kurallar telefonunda!':'Canlı puanlar')
    else if(s==='result')t+='<h2>'+(r.report||r.answer||'Tur sonucu')+'</h2>'
    else if(s==='final')t+='<h1>Final yarışı</h1>10 adıma ilk ulaşan kazanır!'
@@ -60,6 +62,8 @@ button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
    if(buttons){var b=el('actions').firstChild;b.onclick=function(){send(s==='done'?'reset':'start')};b.focus()}
    html('bar',p.map(function(x,j){return '<div class="player"><div class="hero" style="animation-delay:-'+j*.3+'s;background-position:'+x.i%3*50+'% '+(x.i>2?100:0)+'%"></div>'+x.name+'<span class="score" id="p'+x.i+'"></span></div>'}).join(''))
   }
+  el('bar').style.display=s==='play'&&r.mode==='snow'?'none':''
+  if(s==='play'&&r.mode==='snow'){Snow.frame(r.iceFrame);timer();return}
   p.forEach(function(x){
    el('p'+x.i).textContent=s==='play'?(r.live[x.i]||0)+' puan':s==='lobby'?'Hazır':(final?x.steps+'/10':x.score+' puan')+(s==='result'?' (+'+x.gain+')':r.answered.indexOf(x.i)>=0?' ✓':'')
   })
@@ -92,7 +96,8 @@ button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
   for(var i=0;i<16;i++)id+=('0'+a[i].toString(16)).slice(-2)
   send('new')
   setInterval(timer,250)
-  setInterval(function(){if(code&&!live)send('poll')},1200)
+  setInterval(function(){if(code&&!live&&el('rink'))send('poll')},180)
+  setInterval(function(){if(code&&!live&&!el('rink'))send('poll')},1200)
   setInterval(function(){if(live&&ws){if(Date.now()-last>30000)ws.close();else if(ws.readyState===1)ws.send('ping')}},12000)
  }catch(e){title('<h2>Tarayıcı oyun bağlantısını desteklemiyor.</h2>');retry()}
 })()

@@ -1,0 +1,30 @@
+.rink{position:relative;margin:1vh auto;width:100%;max-width:128vh;height:64vh;border:6px solid #b7faff;border-radius:6vh;overflow:hidden;box-shadow:0 10px #346baf,inset 0 0 45px #589ee2;background:radial-gradient(ellipse,#fcffff,#9edff8)}
+.rink:before,.rink:after{content:'';position:absolute;left:50%;top:0;width:4px;height:100%;background:#7594be55}
+.rink:after{top:50%;width:20%;height:40%;transform:translate(-50%,-50%);border:5px solid #7296c15c;background:transparent;border-radius:50%}
+.skater{position:absolute;width:7%;transform:translate(-50%,-65%);transition:left .095s linear,top .095s linear;pointer-events:none}
+.skater:before{content:'';position:absolute;bottom:3%;left:6%;width:88%;height:15%;background:#22549060;border-radius:50%}
+.unit{position:relative;transition:transform .17s}
+.unit .mini{background-image:url(/heroes.webp);background-size:300% 200%;padding-top:140%;border-radius:40%}
+.up .unit{transform:translateY(-60%) rotate(-12deg)}
+.ouch .unit{filter:brightness(1.6);transform:rotate(32deg)}
+.tag{position:absolute;left:50%;transform:translateX(-50%);top:93%;white-space:nowrap;color:white;background:#190e47;border-radius:18px;border:2px solid;padding:2px 6px;font:bold 1.95vh Arial}
+.tag b{color:#ffdb60}
+.iceId{display:inline-block;color:#200841;font:bold 1em Arial;line-height:1.4;width:1.4em;text-align:center;border-radius:50%;margin-right:4px}
+#balls i{position:absolute;z-index:800;transform:translate(-50%,-50%);width:2.8vh;height:2.8vh;background:white;border:2px solid #78aee3;box-shadow:0 0 0 4px #fff9,0 4px 9px #005a88;border-radius:50%}
+#hand{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;margin:auto;max-width:850px}
+#hand p{font-size:15px;margin:10px auto;max-width:430px}
+#sticks{display:flex;justify-content:space-around;margin:3vh auto;font-size:16px}
+.stick{width:39vw;height:39vw;max-width:30vh;max-height:30vh;position:relative;border-radius:50%;background:radial-gradient(#190739,#351969);border:4px solid #4bf4e5;box-shadow:inset 0 0 28px #00dac566;margin-bottom:10px}
+.stick i{position:absolute;left:31%;top:31%;height:38%;width:38%;background:radial-gradient(circle at 35% 25%,white,#57edee,#1a9089);border-radius:50%;box-shadow:0 6px 8px #120525}
+#aim{filter:hue-rotate(195deg)}
+#leap{min-width:45%;background:#ffda4e;color:#35124f}
+#feedback{margin-top:1vh;color:#fff3af}
+@media(orientation:landscape) and (max-height:550px){
+body.snowPad header,body.snowPad .badge,body.snowPad #hand p{display:none}
+.snowPad #sticks{position:fixed;left:0;right:0;top:21vh;justify-content:space-between;padding:0 5vw;pointer-events:none}
+.snowPad .stick{max-width:48vh;max-height:48vh;pointer-events:auto}
+.snowPad #leap{min-width:20%;margin-top:7vh}
+}
+.skater:first-child .tag{max-width:200%}
+.tag{max-width:195%;overflow:hidden;text-overflow:ellipsis}
+.skater{max-width:9vh}
