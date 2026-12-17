@@ -1,0 +1,59 @@
+.menu{display:grid;gap:10px;max-width:620px;margin:auto;padding:10px 0 18px}
+.menu button{display:grid;grid-template-columns:48px 1fr;text-align:left;margin:0;max-width:none;align-items:center;padding:12px 18px;font-size:21px}
+.menu button span{grid-row:span 2;font-size:30px}
+.menu button small{font-size:14px;font-weight:600;color:inherit}
+.menu button:last-child{background:linear-gradient(#087987,#065c75)}
+body[data-role=home] .stage{height:clamp(144px,25vh,265px)}
+body[data-role=home] .actor{max-width:15vh}
+body[data-role=home] h1{font-size:clamp(42px,8vh,90px);margin:2vh 0 4vh}
+.joinCard{max-width:520px;margin:8vh auto}
+#room{letter-spacing:.14em;font-size:24px;width:95%}
+#room::placeholder{letter-spacing:0}
+#role{font-size:12px;letter-spacing:0}
+header{letter-spacing:0;gap:5px;padding:5px 3%}
+#net{font-size:12px}
+#full{display:none}
+[data-role=tv] #full{display:inline-block}
+.tvLobby{display:grid;grid-template-columns:1fr minmax(240px,30%);align-items:center;gap:3vw}
+.tvLobby section{margin:0;width:100%}
+.tvLobby img{width:min(25vh,88%);border:6px solid white}
+.tvLobby .stage{height:43vh!important}
+.tvLobby .actor{max-width:24vh!important}
+.tvLobby b.code{display:block;font-size:clamp(32px,4.6vw,76px);letter-spacing:.09em;color:#ffe570}
+.tvLobby h2{margin:2vh auto}
+.tvLobby p{font-size:clamp(15px,1.6vw,30px)}
+.tvLobby .go{font-size:clamp(18px,2vw,32px)}
+[data-role=tv] main{max-width:1600px;width:93%;padding-bottom:6px}
+[data-role=tv] .stage{margin:1vh auto}
+[data-role=tv] h2{margin:1.2vh auto;font-size:clamp(22px,4.7vh,58px)}
+[data-role=tv] p{margin:1.1vh auto}
+[data-role=tv] .answers button,[data-role=tv] .grid button,[data-role=tv] .doorway button{pointer-events:none;cursor:default}
+[data-role=tv] .row{height:8vh;font-size:clamp(16px,3vh,34px)}
+[data-role=tv] .row .doll{width:5vh}
+[data-role=tv] .lane{height:8vh;margin:.6vh auto}
+[data-role=tv] .lane span{width:6vh}
+[data-role=tv] .lane label{font-size:2.7vh}
+[data-role=tv] .lane b{font-size:2.5vh}
+[data-role=tv] .reset{position:fixed;bottom:8px;right:8px;font-size:12px;padding:6px;opacity:.75}
+[data-role=tv] .results{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:2vw}
+.results>*{min-width:0;width:100%}
+[data-role=tv] .results .stage{height:41vh}
+[data-role=tv] .results section{margin:0}
+[data-role=tv][data-scene=done] h1{font-size:6vh;margin:2vh auto}
+[data-role=tv][data-scene=done] h1 br{display:none}
+[data-role=tv][data-scene=done] .actor.cheer{width:min(calc(100% / var(--count)),23vh)}
+[data-role=tv][data-scene=ask] .answers button{font-size:clamp(20px,3.4vh,42px)}
+[data-role=pad] .stage,[data-role=pad] .lanes,[data-role=pad] #sound{display:none}
+[data-role=pad] .answers button{font-size:clamp(16px,4.8vw,23px);min-height:16vh}
+[data-role=pad] .answers{gap:8px}
+[data-role=pad] .doorway{display:grid;gap:16px;margin:20px 0}
+[data-role=pad] .doorway button{width:100%;max-width:100%;min-height:12vh;border-radius:18px;padding:12px;font-size:20px}
+[data-role=pad] .doorway button:before{display:none}
+[data-role=pad] .row button{font-size:23px;padding:10px}
+.badge{display:flex;align-items:center;justify-content:center;gap:12px;margin:auto auto 14px;background:#1c084a99;border-radius:20px;width:fit-content;padding:2px 20px}
+.badge svg{width:40px}
+.badge b{color:#ffde60}
+.padNote{font-size:20px;color:#fff1af;margin:24px auto}
+.homeLink{display:inline-block;margin:20px;color:#d9dcff;font-size:15px}
+@media(max-width:720px){.tvLobby,[data-role=tv] .results{display:block}.tvLobby .stage{height:24vh!important}.tvLobby section{margin:18px auto}.tvLobby .actor{max-width:14vh!important}header{font-size:11px}header button{font-size:12px}}
+@media(min-width:1000px) and (orientation:landscape){body[data-role=home] main{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:4vw;padding-top:7vh}body[data-role=home] .menu{grid-column:2;grid-row:1/3;width:100%}body[data-role=home] .menu button{min-height:14vh}body[data-role=home] .stage{height:36vh}body[data-role=home] .actor{max-width:21vh}body[data-role=home] main>small{grid-column:1/3;margin-top:4vh}}

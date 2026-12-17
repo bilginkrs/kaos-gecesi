@@ -79,18 +79,19 @@ function run(rooms,{progress,id,code,cmd,v,name,rev}){
  if(typeof id!=="string"||!/^[a-f0-9]{32}$/.test(id))throw Error('Kimlik geçersiz')
  if(cmd==='new'){
  if(rooms.has(code))throw Error('Tekrar dene')
- rooms.set(code,{code,host:id,p:[],keys:Object.create(null),s:'lobby',rev:1,a:{},n:0})
+ rooms.set(code,{code,screen:v==='tv'?'tv':v==='phone'?'phone':'legacy',host:id,p:[],keys:Object.create(null),s:'lobby',rev:1,a:{},n:0})
  }
  let r=rooms.get(code);if(!r)throw Error('Oda bulunamadı')
  let host=id===r.host,me=r.keys[id]
  if(cmd==='join'&&me==null&&r.s==='lobby'){
+ if(host&&r.screen==='tv')throw Error('TV ortak ekran olarak ayrıldı')
  name=String(name).replace(/[^a-zA-Z0-9çğıöşüÇĞİÖŞÜ ]/g,'').trim().slice(0,14)
  if(!name||r.p.some(p=>p.name===name))throw Error('Farklı bir isim seç')
  if(!Number.isInteger(v)||v<0||v>5||r.p.some(p=>p.i===v))throw Error('Başka karakter seç')
  r.keys[id]=me=v;r.p.push({name,i:v,score:0,steps:0})
  }
  if(host&&cmd==='reset'){stage(r,'lobby');r.n=0;r.winner=null;r.p.forEach(p=>Object.assign(p,{score:0,steps:0,gain:0,hit:''}))}
- if(host&&cmd==='start'&&r.s==='lobby'&&r.p.length>=2){
+ if((host||r.screen==='tv'&&me!=null&&me===r.p[0]?.i)&&(r.screen!=='phone'||me!=null)&&cmd==='start'&&r.s==='lobby'&&r.p.length>=2){
  r.deck=Object.fromEntries(Object.entries(bank).map(([k,v])=>[k,shuffle(v)]));r.mini=r.deck.Emoji;delete r.deck.Emoji;stage(r,'intro',4)}
  if(r.end&&Date.now()>=r.end+(r.s==='play'?1200:0))advance(r)
  if(r.s==='play'&&rev===r.rev&&me!=null&&Number.isInteger(progress)&&progress>=0&&progress<=1000)r.live[me]=progress
@@ -104,7 +105,7 @@ function run(rooms,{progress,id,code,cmd,v,name,rev}){
 }
 function snapshot(r,id){
  let {p,s,n,opts,cat,news,winner,code}=r,host=id===r.host,me=r.keys[id]
- return {seq:r.seq||0,shots:r.shots,votes:s==="vote"?r.a:s==="door"?r.votes:null,answered:Object.keys(r.a).map(Number),mode:r.mode,seed:r.seed,live:r.live,report:r.report,prompt:r.prompt,code,host,me,p,s,n,opts,cat,news,winner,rev:r.rev,left:r.end-Date.now(),question:r.q?.[0],answer:s==='result'&&!r.mode?r.q?.[1]:null,locked:r.a[me]!=null,ready:Object.keys(r.a).length}
+ return {screen:r.screen||'legacy',seq:r.seq||0,shots:r.shots,votes:s==="vote"?r.a:s==="door"?r.votes:null,answered:Object.keys(r.a).map(Number),mode:r.mode,seed:r.seed,live:r.live,report:r.report,prompt:r.prompt,code,host,me,p,s,n,opts,cat,news,winner,rev:r.rev,left:r.end-Date.now(),question:r.q?.[0],answer:s==='result'&&!r.mode?r.q?.[1]:null,locked:r.a[me]!=null,ready:Object.keys(r.a).length}
 }
 export class Room {
  constructor(ctx){
