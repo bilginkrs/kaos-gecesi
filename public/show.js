@@ -60,14 +60,14 @@ function updateCast(r){
  for(let p of r.p){
  let actor=document.querySelector('[data-actor="'+p.i+'"]')
  if(!actor)continue
- let selected=r.votes?.[p.i]
+ let selected=(r.votes||{})[p.i]
  if((r.s==='vote'||r.s==='door')&&selected!=null){
  let group=r.p.filter(x=>r.votes[x.i]===selected)
  let row=Math.floor(group.indexOf(p)/3),cols=Math.min(3,group.length-row*3)
  let dest=(selected+.5)*100/3+(group.indexOf(p)%3-(cols-1)/2)*10
  actor.style.bottom=(44+row*27)+'%';actor.style.width='min(10%,8vh)';actor.style.zIndex=2
  actor.style.left=dest+'%';actor.classList.add('run')
- }else if(r.answered?.includes(p.i))actor.classList.add('readyActor')
+ }else if((r.answered||[]).indexOf(p.i)>=0)actor.classList.add('readyActor')
  }
 }
 function scene(r){
@@ -76,7 +76,7 @@ function scene(r){
  document.body.style.setProperty('--hue',r.n>12?336:[260,209,162,327,27,272,195][r.n%7])
  if(['lobby','done'].includes(s))return
  const jingles={intro:[392,494,587,784],show:[240,380,600],result:[523,659,784,1047],final:[392,523,659,784,1047],brief:[523,659,784]}
- jingles[s]?.forEach((hz,i)=>setTimeout(()=>tone(hz,.35),160*i))
+ ;(jingles[s]||[]).forEach((hz,i)=>setTimeout(()=>tone(hz,.35),160*i))
  if(s==='show'){
  let stage=document.querySelector('.stage')
  ;(r.shots||[]).forEach(([from,to,ice],i)=>{

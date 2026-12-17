@@ -13,7 +13,7 @@ function arena(r,m){
 }
 function raceUpdate(r){
  for(let x of r.p){
- let v=x.i===r.me&&arcade?arcade.score:r.live?.[x.i]||0
+ let v=x.i===r.me&&arcade?arcade.score:(r.live||{})[x.i]||0
  document.getElementById('r'+x.i).style.left=v/10+'%'
  document.getElementById('v'+x.i).textContent=v
  }}
@@ -27,7 +27,7 @@ function launch(r){
  let box=document.getElementById('field'),points=document.getElementById('points'),seed=r.seed
  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
  function mix(a){for(let i=a.length-1;i;i--){let j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
- let a=arcade={score:r.live?.[r.me]||0},time=()=>20000-(until-Date.now()),frame=()=>{}
+ let a=arcade={score:(r.live||{})[r.me]||0},time=()=>20000-(until-Date.now()),frame=()=>{}
  points.textContent=a.score+" puan"
  function score(delta){
  if(arcade!==a||time()>=20000)return
@@ -90,7 +90,7 @@ function launch(r){
  ['Uçar','Yüzer','Helikopter Planör Uçurtma Zeplin Uçak Drone Balon Jet Roket Paraşüt','Vapur Kano Feribot Yelkenli Şilep Kayık Gondol Yat Sal Tekne']
  ]
  let [left,right,...groups]=decks[r.seed%decks.length]
- let list=mix(groups.flatMap((g,j)=>g.split(' ').map(w=>[w.replace('_',' '),j])))
+ let list=mix([].concat(...groups.map((g,j)=>g.split(' ').map(w=>[w.replace('_',' '),j]))))
  box.innerHTML='<div class="tile"></div><div class="arrows"><button>← '+left+'</button><button>'+right+' →</button></div>'
  let tile=box.firstChild,start=null,last=-500
  function paint(){tile.textContent=list.length?list[0][0]:'Bitti!';tile.style.transform=''}
@@ -111,7 +111,7 @@ function launch(r){
  let ring=box.querySelector('i'),label=box.lastChild,used=-1
  let beats=[],t=0
  while(t<20000){let d=1400+random()*570;beats.push({t,d});t+=d}
- const current=t=>beats.findLast(b=>b.t<=t)||beats[0]
+ const current=t=>beats.slice().reverse().find(b=>b.t<=t)||beats[0]
  box.onpointerdown=()=>{
  let t=time(),b=current(t);if(used===b.t)return;used=b.t
  let diff=Math.abs((t-b.t)/b.d-.76)
