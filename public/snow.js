@@ -5,7 +5,7 @@ var Snow=(function(){
  function field(r){
   latest=0;me=null
   return '<div class="rink" id="rink">'+r.p.map(function(p){
-   return '<div class="skater" id="sk'+p.i+'"><div class="unit">'+(typeof star==='function'?star(p.i):'<div class="mini" style="background-position:'+p.i%3*50+'% '+(p.i>2?100:0)+'%"></div>')+'</div><div class="tag" style="border-color:'+colors[p.i]+'">'+badge(p.i)+p.name+' <b id="hits'+p.i+'">0</b></div></div>'
+   return '<div class="skater" id="sk'+p.i+'"><div class="unit"><div class="facing">'+(typeof star==='function'?star(p.i):'<div class="mini" style="background-position:'+p.i%3*50+'% '+(p.i>2?100:0)+'%"></div>')+'</div></div><div class="tag" style="border-color:'+colors[p.i]+'">'+badge(p.i)+p.name+' <b id="hits'+p.i+'">0</b></div></div>'
   }).join('')+'<div id="balls"></div></div>'
  }
  function panel(r){
@@ -18,7 +18,16 @@ var Snow=(function(){
    var d=el('sk'+p[0])
    if(d){
     d.style.left=p[1]/10+'%';d.style.top=p[2]/5+'%';d.style.zIndex=Math.round(p[2])
-    d.className='skater'+(p[3]>0?' up':'')+(p[4]>0?' ouch':'')
+    var prev=d._pose||p,dx=p[1]-prev[1],dy=p[2]-prev[2],firing=p[6]>200
+    if(firing&&Math.abs(p[8])>.08)d._left=p[8]<0
+    else if(!firing&&dx)d._left=dx<0
+    if(dx||dy)d._moving=f.at+130
+    var classes='skater'+(p[3]>0?' up':'')+(p[4]>0?' ouch':'')+(d._left?' west':'')+(d._moving>f.at?' moving':'')+(firing?' firing':'')
+    if(d.className!==classes)d.className=classes
+    if(p[4]>0&&prev[4]<=0)burst(d,'splat','✦')
+    if(p[5]>prev[5])burst(d,'bonus','+'+(p[5]-prev[5]))
+    if(p[3]<=0&&prev[3]>0)burst(d,'land','')
+    d._pose=p
     el('hits'+p[0]).textContent=p[5]
    }
    if(el('hand')&&p[0]===me){
@@ -28,7 +37,24 @@ var Snow=(function(){
     el('aim').style.opacity=p[6]>0 ? 0.62 : 1
    }
   })
-  if(el('balls'))el('balls').innerHTML=f.balls.map(function(b){return '<i style="left:'+b[0]/10+'%;top:'+b[1]/5+'%"></i>'}).join('')
+  var layer=el('balls')
+  if(layer){
+   var used={}
+   f.balls.forEach(function(b,j){
+    var key='ball'+(b[2]==null?j:b[2])+'_'+(b[4]||j),orb=el(key)
+    if(!orb){
+     orb=document.createElement('i');orb.id=key;layer.appendChild(orb)
+     orb.style.borderColor=colors[b[2]]||'#69a6de'
+    }
+    used[key]=1;orb.style.left=b[0]/10+'%';orb.style.top=b[1]/5+'%'
+    orb.style.transform='translate(-50%,-50%) rotate('+(b[3]||0)+'deg)'
+   })
+   for(var j=layer.children.length-1;j>=0;j--)if(!used[layer.children[j].id])layer.removeChild(layer.children[j])
+  }
+ }
+ function burst(d,cls,txt){
+  var fx=document.createElement('span');fx.className='fx '+cls;fx.textContent=txt;d.appendChild(fx)
+  setTimeout(function(){if(fx.parentNode)fx.parentNode.removeChild(fx)},780)
  }
  function attach(r){
   clearInterval(loop);latest=0;me=r.me

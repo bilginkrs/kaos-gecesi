@@ -58,13 +58,13 @@ function control(r,i,v){
    ax=target.x-p.x;ay=target.y-p.y
   }
   n=Math.hypot(ax,ay)||1
-  f.balls.push({i,x:p.x,y:p.y,dx:ax/n,dy:ay/n})
-  p.shot=now
+  f.balls.push({i,born:now,x:p.x,y:p.y,dx:ax/n,dy:ay/n})
+  p.shot=now;p.throwX=ax/n;p.throwY=ay/n
  }
 }
 function iceFrame(r){
  const f=r.icefield,now=Date.now()
- return {at:now,players:f.people.map(p=>[p.i,Math.round(p.x),Math.round(p.y),p.jump-now,p.hit-now,r.live[p.i]||0,p.shot+650-now,p.jump+1200-now]),balls:f.balls.map(b=>[Math.round(b.x),Math.round(b.y)])}
+ return {at:now,players:f.people.map(p=>[p.i,Math.round(p.x),Math.round(p.y),p.jump-now,p.hit-now,r.live[p.i]||0,p.shot+650-now,p.jump+1200-now,p.throwX||0,p.throwY||0]),balls:f.balls.map(b=>[Math.round(b.x),Math.round(b.y),b.i,Math.round(Math.atan2(b.dy,b.dx)*57.296),b.born])}
 }
 
 function next(r){

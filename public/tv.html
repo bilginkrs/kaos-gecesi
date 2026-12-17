@@ -20,8 +20,8 @@ h2{font-size:5vh;margin:2vh auto;line-height:1.2}
 button,a{display:inline-block;color:#fff;background:#462577;border:2px solid white;padding:1.5vh 2vw;border-radius:2vh;text-decoration:none;font-size:2.7vh;margin:1vh}
 button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
 #note{color:#ffc974}#status{color:#cefdff;font-size:2.5vh}
-</style><link rel="stylesheet" href="/snow.css"><script src="/snow.js"></script></head><body>
-<header>✦ KAOS GECESİ • TV <span id="room"></span></header>
+</style><link rel="stylesheet" href="/snow.css"><link rel="stylesheet" href="/motion.css?v=8"><script src="/snow.js?v=8"></script><script src="/cast.js?v=8"></script></head><body>
+<header>✦ KAOS GECESİ • TV • v0.8 <span id="room"></span></header>
 <main><div id="note"></div><div id="title"><h1>Kaos Gecesi</h1>Oda açılıyor…</div>
 <noscript>Bu tarayıcıda JavaScript kapalı. Oyun için JavaScript'i etkinleştir.</noscript>
 <div id="bar"></div><div id="status"></div><div id="actions"></div></main>
@@ -60,7 +60,12 @@ button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
    else if(s==='done'){t='<h1>Şampiyon • '+r.winner+'</h1>';buttons='<button id="again">Rövanş</button>'}
    title(t);html('actions',buttons)
    if(buttons){var b=el('actions').firstChild;b.onclick=function(){send(s==='done'?'reset':'start')};b.focus()}
-   html('bar',p.map(function(x,j){return '<div class="player"><div class="hero" style="animation-delay:-'+j*.3+'s;background-position:'+x.i%3*50+'% '+(x.i>2?100:0)+'%"></div>'+x.name+'<span class="score" id="p'+x.i+'"></span></div>'}).join(''))
+   html('bar',p.map(function(x,j){
+    var win=s==='done'?x.name===r.winner:s==='result'&&x.gain>0
+    var mood=win?'cheer':(s==='done'||s==='result')?'sad':s==='show'?(x.hit==='ice'?'frost':x.hit?'twist':''):''
+    var actor=typeof star==='function'?star(x.i):'<div class="hero" style="background-position:'+x.i%3*50+'% '+(x.i>2?100:0)+'%"></div>'
+    return '<div class="player '+mood+'"><div class="toy">'+actor+'</div>'+x.name+'<span class="score" id="p'+x.i+'"></span></div>'
+   }).join(''))
   }
   el('bar').style.display=s==='play'&&r.mode==='snow'?'none':''
   if(s==='play'&&r.mode==='snow'){Snow.frame(r.iceFrame);timer();return}

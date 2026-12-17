@@ -19,9 +19,9 @@ function star(i){
  return `<svg class="doll d${i}" viewBox="0 0 120 150" aria-hidden="true" style="--delay:-${i*.31}s">
  <defs><radialGradient id="${id}" cx=".34" cy=".25" r=".8"><stop stop-color="white" stop-opacity=".42"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="#1c0c48" stop-opacity=".42"/></radialGradient></defs>
  <g fill="${c}" stroke="#321344" stroke-width="3">
- ${side(s=>'<g class="leg"><rect x="5" y="110" width="20" height="29" rx="10"/><rect x="4" y="128" width="30" height="15" rx="7" fill="#351942"/><path d="M8 138H30" stroke="#fff" stroke-width="3"/></g>')}
+ ${side(s=>'<g class="leg leg'+(s===1?"R":"L")+'"><rect x="5" y="110" width="20" height="29" rx="10"/><rect x="4" y="128" width="30" height="15" rx="7" fill="#351942"/><path d="M8 138H30" stroke="#fff" stroke-width="3"/></g>')}
  <g class="trunk">
- ${side(s=>'<g class="arm"><path d="M20 84Q32 76 47 102L34 113Q16 105 20 84"/><circle cx="42" cy="108" r="12"/><path d="M30 104L45 94" stroke="#fff" stroke-width="6"/></g>')}
+ ${side(s=>'<g class="arm arm'+(s===1?"R":"L")+'"><path d="M20 84Q32 76 47 102L34 113Q16 105 20 84"/><circle cx="42" cy="108" r="12"/><path d="M30 104L45 94" stroke="#fff" stroke-width="6"/></g>')}
  <ellipse cx="60" cy="99" rx="30" ry="31"/><ellipse cx="60" cy="99" rx="30" ry="31" fill="url(#${id})" stroke="none"/>
  <ellipse cx="60" cy="106" rx="18" ry="17" fill="#fff1cf" stroke="none"/>
  <path d="M32 90Q60 102 88 90" fill="none" stroke="${['#e32653','#00ae94','#863dd9','#ff335a','#ff9c0b','#2686ff'][i]}" stroke-width="11" stroke-linecap="round"/>
