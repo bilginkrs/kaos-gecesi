@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;color:white;text-align:center;font:700 18px system-ui;background:radial-gradient(ellipse at top,#692bc2,transparent 65%),linear-gradient(#180935,#29094b 75%,#091738) fixed;min-height:100vh}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,#fff9 1px,transparent 2px) 0 0/87px 87px,radial-gradient(circle,#ffdf8666 2px,transparent 3px) 0 0/131px 131px;animation:snow 15s linear infinite;z-index:-1}@keyframes snow{to{background-position:87px 261px,0 262px}}
 header{display:flex;align-items:center;justify-content:space-between;padding:12px 5%;font-size:13px;letter-spacing:2px;color:#ffe89c}main{width:min(94%,850px);margin:auto;padding:1vh 0 50px}h1{font:italic 1000 clamp(52px,11vw,104px)/.94 system-ui;letter-spacing:-.06em;color:#ffdf54;text-shadow:0 5px #eb6411,0 10px #94085a,0 15px 20px #12022d;transform:rotate(-5deg);margin:4vh 0}h1 span{color:white}h2{font-size:clamp(24px,4vw,44px);margin:20px auto;line-height:1.16}small,label{color:#bffdfb;font-size:14px}button,input{font:800 18px system-ui;border-radius:19px;padding:14px 17px;margin:6px 3px;max-width:95%;border:2px solid #ffffff55;touch-action:manipulation}button{color:#fff;background:linear-gradient(#955aff,#5923c3);box-shadow:0 5px #310b7a;cursor:pointer}button:active{transform:translateY(4px)}button:disabled{opacity:.34}.go,.selected{background:linear-gradient(#ffe780,#ffb318);color:#331042;box-shadow:0 5px #ce5428}input{text-align:center;color:#381560;width:210px}section{background:#190936cf;border:2px solid #ba91ff44;border-radius:28px;margin:16px auto;padding:14px;box-shadow:0 16px 40px #11032566}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.face{background-image:url(heroes.webp);background-size:300% 200%;display:inline-block;width:100%;aspect-ratio:2/3;border-radius:16px;vertical-align:middle}.hero{padding:0;width:100%;margin:0;overflow:hidden}.team{max-width:540px;margin:auto;display:flex;align-items:center;justify-content:center}.team i{width:31%;animation:bob 2s ease-in-out infinite}.team i:nth-child(2){width:36%;animation-delay:-1s}@keyframes bob{50%{transform:translateY(-8px)}}.row{display:flex;align-items:center;gap:10px;padding:5px;font-size:clamp(15px,2.5vw,24px)}.row i{width:42px}.row b{margin-left:auto;color:#ffdb57}.answers{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative}.answers button{width:100%;min-height:94px;margin:4px 0;overflow-wrap:anywhere}.answers button:nth-child(1){background:#ce235b}.answers button:nth-child(2){background:#125ec7}.answers button:nth-child(3){background:#08786f}.answers button:nth-child(4){background:#9036c7}#ice{position:absolute;inset:0;background:#bcfafff5;color:#204677;display:grid;place-content:center;font-size:24px;border-radius:20px;touch-action:manipulation}.spin{animation:spin 1.5s infinite alternate ease-in-out}@keyframes spin{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}#clock{color:#ffe072;font-size:28px}img{width:156px;border-radius:14px}#warn{color:#ffe072}header button{padding:6px;font-size:14px}progress{accent-color:#ffc91a;width:24%}@media(min-width:700px){.grid{grid-template-columns:repeat(6,1fr)}.answers button{font-size:26px;min-height:120px}.row i{width:50px}}
 </style><link rel="stylesheet" href="/arena.css">
-<link rel="stylesheet" href="/show.css"><script src="/show.js"></script><header>❄ 2027 • YILBAŞI <button id=sound onclick="audio()">♫ Ses aç</button></header>
+<link rel="stylesheet" href="/show.css"><script src="/show.js"></script><header>❄ 2027 • YILBAŞI <small id=net></small><button id=sound onclick="audio()">♫ Ses aç</button></header>
 <div id=warn></div><main id=app></main>
 <script src="/arena.js"></script><script>
 let ctx,on=false,k=0
@@ -16,23 +16,64 @@ async function invite(){
  try{if(navigator.share)await navigator.share({title:'Kaos Gecesi',url:location.href})
  else{await navigator.clipboard.writeText(location.href);warn.textContent='Bağlantı kopyalandı'}}catch(e){if(e.name!=='AbortError')prompt('Oda bağlantısı',location.href)}
 }
-function home(){app.innerHTML='<h1>KAOS<br><span>GECESİ</span></h1>'+stageHTML({p:[]})+'<p>Yakala, eşleştir, ritmi tut!</p>'+btn('Oda oluştur','send(\'new\')','go')+'<section><input id=room inputmode=numeric maxlength=6 placeholder="Oda kodu">'+btn('Katıl','location.search=room.value')+'</section><small>2–6 oyuncu • Çevrim içi • v0.4</small>'}
+function home(){app.innerHTML='<h1>KAOS<br><span>GECESİ</span></h1>'+stageHTML({p:[]})+'<p>Yakala, eşleştir, ritmi tut!</p>'+btn('Oda oluştur','send(\'new\')','go')+'<section><input id=room inputmode=numeric maxlength=6 placeholder="Oda kodu">'+btn('Katıl','location.search=room.value')+'</section><small>2–6 oyuncu • Çevrim içi • v0.5</small>'}
 function choose(i){chosen=i;document.querySelectorAll('.hero').forEach((b,j)=>b.classList.toggle('selected',j===i))}
 function crack(){tone(250+ice*90);if(--ice===0)document.querySelector('#ice').remove();else document.querySelector('#ice').innerText='❄ '+ice+' kez dokun'}
-async function send(cmd='poll',v){
- if(busy){if(cmd!=='poll')setTimeout(()=>send(cmd,v),70);return}
- busy=true
- try{
- let r=await (await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({progress:arcade?.score,cmd,id,code,v,rev,name:document.querySelector('#nick')?.value})})).json()
- if(r.error){warn.textContent=r.error;if(cmd==='poll'&&r.error==='Oda bulunamadı'){code='';home()}return}
+let socket=null,online=false,retry=0,reconnect,seen=-1,lastPacket=0
+function status(t){document.getElementById('net').textContent=t}
+function connect(){
+ if(!code||document.hidden||socket)return
+ clearTimeout(reconnect)
+ const w=socket=new WebSocket((location.protocol==='https:'?'wss:':'ws:')+'//'+location.host+'/ws/'+code)
+ status('Bağlanıyor')
+ const timeout=setTimeout(()=>{if(socket===w&&!online)w.close()},6000)
+ w.onopen=()=>w.send(JSON.stringify({cmd:'poll',id,rev,progress:arcade?.score}))
+ w.onmessage=e=>{
+  if(socket!==w)return
+  lastPacket=Date.now()
+  if(e.data==='pong')return
+  online=true;retry=0;clearTimeout(timeout);status('● Canlı')
+  receive(JSON.parse(e.data),'socket')
+ }
+ w.onclose=()=>{
+  clearTimeout(timeout)
+  if(socket!==w)return
+  socket=null;online=false;status('Yedek bağlantı')
+  reconnect=setTimeout(connect,Math.min(15000,800*2**retry++))
+ }
+}
+function receive(r,cmd){
+ if(r.error){warn.textContent=r.error;if(r.error==='Oda bulunamadı'){code='';socket?.close();home()}return}
+ if(cmd==='new'){code=r.code;history.replaceState(null,'','/?'+code);seen=-1;connect()}
+ if((r.seq||0)<seen)return
+ seen=r.seq||0
  if(cmd!=='poll'||warn.textContent.startsWith('Bağlantı'))warn.textContent=''
- if(cmd==='new'){code=r.code;history.replaceState(null,'','/?'+code)}
  until=Date.now()+r.left
  let signature=[r.rev,r.s==='vote'?false:r.locked,r.me,r.p.map(p=>p.i).join('')].join('/')
  if(signature!==key){if(rev!==r.rev)tone(r.s==='done'?1200:660);rev=r.rev;render(r);key=signature}
  updateCast(r);if(r.s==='vote'&&r.locked)document.querySelectorAll('.doorway button').forEach(b=>b.disabled=true);if(r.s==='play')raceUpdate(r);if(document.querySelector('#ready'))ready.textContent=r.ready+' / '+r.p.length+' hazır'
- }catch(e){warn.textContent='Bağlantı bekleniyor…';console.error(e)}finally{busy=false}
+ }
+async function send(cmd='poll',v,at=rev){
+ if(cmd==='act'&&at!==rev)return
+ const data=JSON.stringify({progress:arcade?.score,cmd,id,code,v,rev,name:document.querySelector('#nick')?.value})
+ if(online&&socket?.readyState===1&&cmd!=='new'){socket.send(data);return}
+ if(busy){if(cmd!=='poll')setTimeout(()=>send(cmd,v,at),90);return}
+ busy=true
+ try{
+  const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:data,signal:AbortSignal.timeout(6000)})
+  receive(await r.json(),cmd)
+ }catch(e){if(!online)warn.textContent='Bağlantı bekleniyor…'}finally{busy=false}
 }
+document.addEventListener('visibilitychange',()=>{
+ if(!code||document.hidden)return
+ if(socket&&Date.now()-lastPacket>10000){socket.close();socket=null;online=false}
+ connect();send()
+})
+setInterval(()=>{
+ if(!code||document.hidden)return
+ if(online&&Date.now()-lastPacket>30000)socket.close()
+ else if(online)socket.send('ping')
+},12000)
 function render(r){
  arcade=null;
  let {s,p,me,n,host,opts,locked}=r,m=p.find(x=>x.i===me),f=n>12,old=document.querySelector('#nick')?.value||''
@@ -59,8 +100,8 @@ function render(r){
  if(document.querySelector('#nick')){nick.value=old;choose(chosen)}
  window.scrollTo(0,0)
 }
-if(!/^\d{6}$/.test(code)){code='';home()}else send()
-setInterval(()=>{if(code&&!document.hidden)send()},750)
+if(!/^\d{6}$/.test(code)){code='';home()}else {connect();send()}
+setInterval(()=>{if(code&&!online&&!document.hidden)send()},1200)
 setInterval(()=>{let timer=document.querySelector('#clock');if(!timer)return
 let left=Math.max(0,Math.ceil((until-Date.now())/1000))
 if(timer.textContent==='⏱ '+left)return

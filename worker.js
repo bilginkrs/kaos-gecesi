@@ -100,35 +100,88 @@ function run(rooms,{progress,id,code,cmd,v,name,rev}){
  if(r.s==='ask'&&v<4)r.a[me]={v,time:Date.now()-r.start}
  if(Object.keys(r.a).length===r.p.length)r.end=Math.min(r.end,Date.now()+(r.s==='vote'?1700:850))
  }
- let {p,s,n,opts,cat,news,winner}=r
- return {shots:r.shots,votes:s==="vote"?r.a:s==="door"?r.votes:null,answered:Object.keys(r.a).map(Number),mode:r.mode,seed:r.seed,live:r.live,report:r.report,prompt:r.prompt,code,host,me,p,s,n,opts,cat,news,winner,rev:r.rev,left:r.end-Date.now(),question:r.q?.[0],answer:s==='result'&&!r.mode?r.q?.[1]:null,locked:r.a[me]!=null,ready:Object.keys(r.a).length}
+ return snapshot(r,id)
+}
+function snapshot(r,id){
+ let {p,s,n,opts,cat,news,winner,code}=r,host=id===r.host,me=r.keys[id]
+ return {seq:r.seq||0,shots:r.shots,votes:s==="vote"?r.a:s==="door"?r.votes:null,answered:Object.keys(r.a).map(Number),mode:r.mode,seed:r.seed,live:r.live,report:r.report,prompt:r.prompt,code,host,me,p,s,n,opts,cat,news,winner,rev:r.rev,left:r.end-Date.now(),question:r.q?.[0],answer:s==='result'&&!r.mode?r.q?.[1]:null,locked:r.a[me]!=null,ready:Object.keys(r.a).length}
 }
 export class Room {
  constructor(ctx){
   this.ctx=ctx
   ctx.blockConcurrencyWhile(async()=>{this.state=await ctx.storage.get('room')})
  }
- async alarm(){this.state=null;await this.ctx.storage.deleteAll()}
- async fetch(req){
-  const data=await req.json()
+ async alarm(){
+  const r=this.state
+  if(!r||Date.now()>=r.expires||!r.expires){
+   for(const w of this.ctx.getWebSockets())w.close(1000,'expired')
+   this.state=null;await this.ctx.storage.deleteAll();return
+  }
+  if(r.end&&Date.now()>=deadline(r))advance(r)
+  await this.save(true)
+  this.broadcast()
+ }
+ async save(schedule){
+  const r=this.state
+  r.expires??=Date.now()+86400000
+  r.seq=(r.seq||0)+1
+  await this.ctx.storage.put('room',r)
+  if(schedule)await this.ctx.storage.setAlarm(Math.min(r.expires,deadline(r)||Infinity))
+ }
+ send(w,id){
+  try{w.send(JSON.stringify(snapshot(this.state,id)))}catch{}
+ }
+ broadcast(){
+  for(const w of this.ctx.getWebSockets()){
+   const id=w.deserializeAttachment()
+   if(id)this.send(w,id)
+  }
+ }
+ async apply(data,w){
   return this.ctx.blockConcurrencyWhile(async()=>{
-   try{
-    const map=new Map()
-    if(this.state)map.set(this.state.code,this.state)
-    const oldLive=JSON.stringify(this.state?.live);const before=this.state?.rev
-    const result=run(map,data)
-    this.state=map.get(data.code)
-    if(data.cmd!=='poll'||before!==result.rev||oldLive!==JSON.stringify(result.live)){
-     await this.ctx.storage.put('room',this.state)
-     if(!before)await this.ctx.storage.setAlarm(Date.now()+86400000)
-    }
-    return Response.json(result)
-   }catch(e){return Response.json({error:e.message})}
+   const r=this.state
+   const oldEnd=r?.end,oldRev=r?.rev,oldLive=r?.live?.[r?.keys[data.id]]
+   const map=new Map()
+   if(r)map.set(r.code,r)
+   try{run(map,data)}catch(e){return {error:e.message}}
+   this.state=map.get(data.code)
+   const next=this.state
+   if(w)w.serializeAttachment(data.id)
+   const changed=oldRev!==next.rev||oldEnd!==next.end||!next.expires
+   if(changed||data.cmd!=='poll'||oldLive!==next.live?.[next.keys[data.id]]){
+    await this.save(changed)
+    this.broadcast()
+   }else if(w)this.send(w,data.id)
+   return snapshot(next,data.id)
   })
  }
+ async webSocketMessage(w,msg){
+  if(msg==='ping'){w.send('pong');return}
+  if(typeof msg!=='string'||msg.length>2048)return w.close(1009,'invalid')
+  let d
+  try{d=JSON.parse(msg)}catch{return w.close(1007,'invalid')}
+  if(!this.state||!d||typeof d!=='object'||d.cmd==='new')return w.close(1008,'invalid')
+  const result=await this.apply({...d,id:w.deserializeAttachment()||d.id,code:this.state.code},w)
+  if(result.error)w.send(JSON.stringify(result))
+ }
+ webSocketClose(w){try{w.close(1000)}catch{}}
+ async fetch(req){
+  if(req.headers.get('Upgrade')?.toLowerCase()==='websocket'){
+   if(!this.state)return new Response('Oda bulunamadı',{status:404})
+   const [client,server]=Object.values(new WebSocketPair())
+   this.ctx.acceptWebSocket(server)
+   return new Response(null,{status:101,webSocket:client})
+  }
+  return Response.json(await this.apply(await req.json()))
+ }
 }
+function deadline(r){return r.end?r.end+(r.s==='play'?1200:0):0}
 export default {async fetch(req,env){
  const u=new URL(req.url)
+ if(/^\/ws\/\d{6}$/.test(u.pathname)&&req.headers.get('Upgrade')?.toLowerCase()==='websocket'){
+  if(req.headers.get('Origin')!==u.origin)return new Response('Forbidden',{status:403})
+  return env.ROOM.get(env.ROOM.idFromName(u.pathname.slice(4))).fetch(req)
+ }
  if(u.pathname==='/qr'&&/^\?\d{6}$/.test(u.search)){
   return new Response(await QR.toString(u.origin+'/'+u.search,{type:'svg'}),{headers:{'Content-Type':'image/svg+xml'}})
  }
