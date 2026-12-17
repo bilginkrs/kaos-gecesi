@@ -67,11 +67,127 @@ function iceFrame(r){
  return {at:now,players:f.people.map(p=>[p.i,Math.round(p.x),Math.round(p.y),p.jump-now,p.hit-now,r.live[p.i]||0,p.shot+650-now,p.jump+1200-now,p.throwX||0,p.throwY||0]),balls:f.balls.map(b=>[Math.round(b.x),Math.round(b.y),b.i,Math.round(Math.atan2(b.dy,b.dx)*57.296),b.born])}
 }
 
+const partyModes=['gift','dash','isle','bluff','spy']
+const challenges=[
+ ['Hangi hayvanın parmak izleri insanınkine çok benzer?','Koala','Panda','Lemur','Tembel hayvan'],
+ ['Bir ahtapotun kaç kalbi vardır?','3','2','5','8'],
+ ['İnsan vücudundaki en küçük kemiğin adı nedir?','Üzengi','Çekiç','Örs','Kaval'],
+ ['Güneş sisteminde kendi ekseni etrafında en yavaş dönen gezegen hangisi?','Venüs','Merkür','Neptün','Mars'],
+ ['Satrançta oyuna başlarken iki tarafın toplam kaç piyonu vardır?','16','12','8','24'],
+ ['Hangisi küp şeklinde dışkı yapar?','Vombat','Kapibara','Kunduz','Kirpi']
+]
+function partyStart(r){
+ const g=r.game={round:0}
+ if(r.mode==='bluff')g.quiz=pick(challenges)
+ if(r.mode==='spy'){
+  g.words=shuffle(pick([['Kamp','Piknik'],['Kahve','Çay'],['Havuz','Plaj'],['Sinema','Tiyatro'],['Havalimanı','Tren garı'],['Düğün','Mezuniyet'],['Müze','Galeri'],['Pizza','Pide']]))
+  g.spy=pick(r.p).i
+ }
+ stage(r,'explain',7)
+}
+function bomb(r){
+ const g=r.game;g.holder=pick(r.p).i;g.round++;g.task=shuffle([0,1,2]);g.index=0;g.passes=0
+ stage(r,'pass',9+Math.floor(Math.random()*6))
+}
+function floes(r){
+ const g=r.game
+ g.round++;g.tiles=shuffle([0,1,2,3,4,5]).slice(0,7-g.round);g.bad=pick(g.tiles)
+ stage(r,'floes',6)
+}
+function partyView(r,me){
+ const g=r.game
+ if(!g||!partyModes.includes(r.mode)||['result','done','lobby'].includes(r.s))return
+ return {round:g.round,holder:g.holder,passes:g.passes,task:me===g.holder?g.task:undefined,index:g.index,
+  tiles:g.tiles,bad:r.s==='sink'?g.bad:undefined,positions:r.s==='sink'?g.positions:undefined,
+  question:g.quiz?.[0],options:g.options?.map(x=>x.text),own:g.options?.findIndex(x=>x.owner===me&&me!=null),
+  secret:g.words&&me!=null?g.words[+(me===g.spy)]:undefined,
+  next:g.feet?.[me]||0,slip:(g.slip?.[me]||0)>Date.now()}
+}
+function cleanLie(v){
+ return typeof v==='string'?v.replace(/[^a-zA-Z0-9çğıöşüÇĞİÖŞÜ .,'-]/g,'').trim().replace(/ +/g,' ').slice(0,34):''
+}
+function normalize(v){return v.toLocaleLowerCase('tr').replace(/[ .,'-]/g,'')}
+function partyInput(r,i,v){
+ const g=r.game,now=Date.now()
+ if(r.s==='dash'&&(v===0||v===1)){
+  if(now-(g.times[i]||0)<115||g.slip[i]>now||g.finish.includes(i))return
+  g.times[i]=now
+  if((g.feet[i]||0)!==v){g.slip[i]=now+540;r.live[i]=Math.max(0,(r.live[i]||0)-1);return}
+  g.feet[i]=1-v;r.live[i]=(r.live[i]||0)+1
+  if(r.live[i]>=40){g.finish.push(i);if(g.finish.length===1)r.end=Math.min(r.end,now+4500)}
+  if(g.finish.length===r.p.length)r.end=now+400
+ }
+ if(r.s==='pass'&&i===g.holder){
+  if(g.index<3){g.index=g.task[g.index]===v?g.index+1:0}
+  else if(v!==i&&r.p.some(p=>p.i===v)){
+   r.live[i]=(r.live[i]||0)+1;g.holder=v;g.index=0;g.task=shuffle([0,1,2]);g.passes++
+  }
+ }
+ if(r.a[i]!=null)return
+ if(r.s==='floes'&&g.tiles.includes(v))r.a[i]=v
+ if(r.s==='write'){
+  const text=cleanLie(v),k=normalize(text)
+  if(!k||k===normalize(g.quiz[1])||Object.values(r.a).some(x=>normalize(x)===k))throw Error('Farklı bir blöf yaz.')
+  r.a[i]=text
+ }
+ if(r.s==='detect'&&Number.isInteger(v)&&g.options[v]&&g.options[v].owner!==i)r.a[i]=v
+ if(r.s==='suspect'&&i!==v&&r.p.some(p=>p.i===v))r.a[i]=v
+ if(Object.keys(r.a).length===r.p.length)r.end=Math.min(r.end,now+800)
+}
+function partyAdvance(r){
+ const g=r.game,who=i=>r.p.find(p=>p.i===i).name
+ function finish(report,points){
+  r.report=report
+  for(const p of r.p){p.gain=Math.min(1000,points(p.i));p.score+=p.gain}
+  stage(r,'result',9)
+ }
+ switch(r.s){
+ case 'explain':
+  if(r.mode==='gift')return bomb(r)
+  if(r.mode==='isle')return floes(r)
+  if(r.mode==='dash'){Object.assign(g,{feet:{},slip:{},times:{},finish:[]});return stage(r,'dash',20)}
+  if(r.mode==='spy')return stage(r,'clue',r.p.length*10+8)
+  return stage(r,'write',32)
+ case 'pass':
+  g.losers=g.losers||[];g.losers.push(g.holder)
+  return stage(r,'boom',3)
+ case 'boom':
+  if(g.round<3)return bomb(r)
+  return finish('Paketin patladığı oyuncular • '+g.losers.map(who).join(' / '),i=>200*(3-g.losers.filter(x=>x===i).length)+100*(r.live[i]||0))
+ case 'dash':
+  return finish(g.finish.length?who(g.finish[0])+' finişi ilk geçti!':'Süre doldu!',i=>15*(r.live[i]||0)+([400,250,150][g.finish.indexOf(i)]||0))
+ case 'floes':
+  g.positions=r.a
+  for(const p of r.p){
+   const t=r.a[p.i]
+   if(t!=null&&t!==g.bad)r.live[p.i]=(r.live[p.i]||0)+(Object.values(r.a).filter(a=>a===t).length===1?200:100)
+  }
+  return stage(r,'sink',3)
+ case 'sink':
+  if(g.round<5)return floes(r)
+  return finish('Buzlar eridi!',i=>r.live[i]||0)
+ case 'write':{
+  const options=[{text:g.quiz[1],correct:true},...r.p.filter(p=>r.a[p.i]).map(p=>({text:r.a[p.i],owner:p.i}))]
+  for(const text of g.quiz.slice(2))if(options.length<4&&!options.some(x=>normalize(x.text)===normalize(text)))options.push({text})
+  g.options=shuffle(options);return stage(r,'detect',18)}
+ case 'detect':{
+  const tricked=i=>r.p.filter(p=>g.options[r.a[p.i]]?.owner===i).length
+  const authors=r.p.filter(p=>tricked(p.i)).map(p=>p.name+' ×'+tricked(p.i))
+  return finish('Doğru cevap • '+g.quiz[1]+(authors.length?' | Kandıranlar • '+authors.join(', '):''),i=>(g.options[r.a[i]]?.correct?500:0)+300*tricked(i))}
+ case 'clue':return stage(r,'suspect',16)
+ case 'suspect':{
+  const votes=r.p.map(p=>Object.values(r.a).filter(i=>i===p.i).length),max=Math.max(...votes)
+  const caught=max>0&&votes.filter(n=>n===max).length===1&&r.p[votes.indexOf(max)].i===g.spy
+  return finish(who(g.spy)+(caught?' yakalandı!':' kaçtı!')+' • Grup: '+g.words[0]+' / Ajan: '+g.words[1],i=>i===g.spy?(caught?0:900):r.a[i]===g.spy?700:0)}
+ }
+}
+
 function next(r){
+ r.game=null
  r.n++;r.votes={};r.p.forEach(p=>p.hit='');r.shots=[];r.news=[];r.mode=null;r.report=null;r.live={}
- const mode= r.n===1&&r.screen==='tv'?'snow':r.n>12 ? ['catch','pairs','sort','beat'][((r.n-13)%4)] : [null,'catch',null,'pairs','emoji','sort','friends',null,'beat','catch',null,'sort','pairs'][r.n]
+ const mode= r.n===1&&r.screen==='tv'?'snow':r.n>12 ? ['catch','pairs','sort','beat'][((r.n-13)%4)] : [null,'catch','gift',null,'dash','bluff','isle','friends',null,r.p.length>=3?'spy':'pairs','emoji','sort',null][r.n]
  if(mode && mode!=='emoji'){
-  r.mode=mode;r.seed=Math.floor(Math.random()*1e8)
+  r.mode=mode;if(partyModes.includes(mode))return partyStart(r);r.seed=Math.floor(Math.random()*1e8)
  if(r.n===13){
  let ranks=[...new Set(r.p.map(p=>p.score))].sort((a,b)=>b-a)
  r.p.forEach(p=>p.steps=Math.max(0,3-ranks.indexOf(p.score)))
@@ -91,6 +207,7 @@ function ask(r){
  r.q=r.deck[r.cat].pop();r.opts=shuffle(r.q.slice(1));stage(r,'ask',r.n>12?10:16)
 }
 function advance(r){
+ if(partyModes.includes(r.mode)&&r.s!=="result"&&r.s!=="intro")return partyAdvance(r)
  let a=Object.values(r.a)
  switch(r.s){
  case 'brief':stage(r,'play',r.mode==='snow'?30:20);if(icy(r))prepareSnow(r);break
@@ -149,11 +266,12 @@ function run(rooms,{progress,id,code,cmd,v,name,rev}){
  if(!Number.isInteger(v)||v<0||v>5||r.p.some(p=>p.i===v))throw Error('Başka karakter seç')
  r.keys[id]=me=v;r.p.push({name,i:v,score:0,steps:0})
  }
- if(host&&cmd==='reset'){stage(r,'lobby');r.n=0;r.winner=null;r.p.forEach(p=>Object.assign(p,{score:0,steps:0,gain:0,hit:''}))}
+ if(host&&cmd==='reset'){stage(r,'lobby');r.game=null;r.mode=null;r.n=0;r.winner=null;r.p.forEach(p=>Object.assign(p,{score:0,steps:0,gain:0,hit:''}))}
  if((host||r.screen==='tv'&&me!=null&&me===r.p[0]?.i)&&(r.screen!=='phone'||me!=null)&&cmd==='start'&&r.s==='lobby'&&r.p.length>=2){
  r.deck=Object.fromEntries(Object.entries(bank).map(([k,v])=>[k,shuffle(v)]));r.mini=r.deck.Emoji;delete r.deck.Emoji;stage(r,'intro',4)}
  if(icy(r))moveSnow(r,Date.now())
  if(r.end&&Date.now()>=r.end+(r.s==='play'?1200:0))advance(r)
+ if(cmd==='party'&&r.game&&me!=null&&rev===r.rev&&r.end>Date.now())partyInput(r,me,v)
  if(cmd==='control'&&rev===r.rev)control(r,me,v)
  if(r.mode!=='snow'&&r.s==='play'&&rev===r.rev&&me!=null&&Number.isInteger(progress)&&progress>=0&&progress<=1000)r.live[me]=progress
  if(cmd==='act'&&rev===r.rev&&me!=null&&r.a[me]==null&&Number.isInteger(v)&&v>=0){
@@ -166,7 +284,7 @@ function run(rooms,{progress,id,code,cmd,v,name,rev}){
 }
 function snapshot(r,id){
  let {p,s,n,opts,cat,news,winner,code}=r,host=id===r.host,me=r.keys[id]
- return {iceFrame:icy(r)?iceFrame(r):undefined,screen:r.screen||'legacy',seq:r.seq||0,shots:r.shots,votes:s==="vote"?r.a:s==="door"?r.votes:null,answered:Object.keys(r.a).map(Number),mode:r.mode,seed:r.seed,live:r.live,report:r.report,prompt:r.prompt,code,host,me,p,s,n,opts,cat,news,winner,rev:r.rev,left:r.end-Date.now(),question:r.q?.[0],answer:s==='result'&&!r.mode?r.q?.[1]:null,locked:r.a[me]!=null,ready:Object.keys(r.a).length}
+ return {party:partyView(r,me),iceFrame:icy(r)?iceFrame(r):undefined,screen:r.screen||'legacy',seq:r.seq||0,shots:r.shots,votes:s==="vote"?r.a:s==="door"?r.votes:null,answered:Object.keys(r.a).map(Number),mode:r.mode,seed:r.seed,live:r.live,report:r.report,prompt:r.prompt,code,host,me,p,s,n,opts,cat,news,winner,rev:r.rev,left:r.s==='pass'?0:r.end-Date.now(),question:r.q?.[0],answer:s==='result'&&!r.mode?r.q?.[1]:null,locked:r.a[me]!=null,ready:Object.keys(r.a).length}
 }
 export class Room {
  constructor(ctx){

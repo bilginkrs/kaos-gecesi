@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kaos Gecesi • TV</title>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kaos Gecesi • TV</title><link rel="stylesheet" href="/party.css"><script src="/party.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:white;background:#200947;background:radial-gradient(ellipse at top,#6632b9,#1a073f);min-height:100vh;text-align:center;font:bold 3vh Arial,sans-serif}
 header{padding:3vh 4%;font-size:2.8vh;letter-spacing:.1em;text-align:left;color:#b8ffff}
@@ -21,7 +21,7 @@ button,a{display:inline-block;color:#fff;background:#462577;border:2px solid whi
 button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
 #note{color:#ffc974}#status{color:#cefdff;font-size:2.5vh}
 </style><link rel="stylesheet" href="/snow.css"><link rel="stylesheet" href="/motion.css?v=8"><script src="/snow.js?v=8"></script><script src="/cast.js?v=8"></script></head><body>
-<header>✦ KAOS GECESİ • TV • v0.8 <span id="room"></span></header>
+<header>✦ KAOS GECESİ • TV • v0.9 <span id="room"></span></header>
 <main><div id="note"></div><div id="title"><h1>Kaos Gecesi</h1>Oda açılıyor…</div>
 <noscript>Bu tarayıcıda JavaScript kapalı. Oyun için JavaScript'i etkinleştir.</noscript>
 <div id="bar"></div><div id="status"></div><div id="actions"></div></main>
@@ -41,7 +41,7 @@ button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
   el('room').textContent='ODA '+code
   el('note').textContent=''
   var p=r.p,s=r.s,game={snow:'Kartopu savaşı',catch:'Hediye yağmuru',pairs:'İkiz avı',sort:'Paket ekspresi',beat:'Çan zamanı',friends:'Aramızda kim?'}[r.mode]
-  var sig=rev+'-'+p.length,final=r.n>12
+  var sig=rev+'-'+p.length+'-'+Party.signature(r),final=r.n>12
   if(sig!==key){
    key=sig
    var t='<div>'+(final?'FİNAL':'TUR '+r.n+' / 12')+' • <span id="sec"></span></div>',buttons=''
@@ -49,6 +49,7 @@ button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
     t='<h1>Kaos Gecesi</h1><img id="qr" alt="QR" src="/qr?'+code+'"><div id="join">Telefonunla kodu okut<b>'+code+'</b>veya Oyuna Katıl menüsüne gir.</div>'
     buttons=p.length>=2?'<button id="start">Yarışmayı başlat</button>':''
    }else if(s==='intro')t='<h1>Sahne sizin!</h1>'
+   else if(r.party)t=(s==='pass'?'':t)+Party.pane(r)
    else if(s==='vote'||s==='ask')t+='<h2>'+(s==='ask'?r.question:'Kapını seç')+'</h2><div>'+r.opts.map(function(x){return '<div class="option">'+x+'</div>'}).join('')+'</div>'
    else if(s==='door'||s==='attack')t+='<h1>'+r.cat+'</h1>'+(s==='attack'?'Telefonundan hedefini seç!':'Kapı açılıyor!')
    else if(s==='show')t+='<h2>Kim kime ne yaptı?</h2>'+r.news.join(' • ')
@@ -67,7 +68,8 @@ button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
     return '<div class="player '+mood+'"><div class="toy">'+actor+'</div>'+x.name+'<span class="score" id="p'+x.i+'"></span></div>'
    }).join(''))
   }
-  el('bar').style.display=s==='play'&&r.mode==='snow'?'none':''
+  Party.update(r)
+  el('bar').style.display=(r.party&&s!=='explain'&&s!=='pass'&&s!=='boom'&&s!=='clue'||s==='play'&&r.mode==='snow')?'none':''
   if(s==='play'&&r.mode==='snow'){Snow.frame(r.iceFrame);timer();return}
   p.forEach(function(x){
    el('p'+x.i).textContent=s==='play'?(r.live[x.i]||0)+' puan':s==='lobby'?'Hazır':(final?x.steps+'/10':x.score+' puan')+(s==='result'?' (+'+x.gain+')':r.answered.indexOf(x.i)>=0?' ✓':'')

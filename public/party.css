@@ -1,0 +1,31 @@
+.party{margin:1vh auto;text-align:center;max-width:1100px;color:white}
+.party p{line-height:1.38;margin:2vh auto}
+.party h2{font-size:clamp(23px,4.4vh,46px);margin:1.5vh auto}
+.party small{color:#c9fffb;font-size:16px}
+.bigIcon,.parcel{font-size:10vh;animation:pop9 .8s infinite alternate}
+.parcel{animation:shake9 .38s infinite alternate}
+.boom{animation:pop9 .4s alternate 4}
+.order span{display:inline-block;font-size:32px;margin:6px 12px;color:#a986ce}
+.order .ok{color:#46ffc7}.order .now{color:gold;transform:scale(1.35)}
+.keys button{font-size:32px;width:29%;padding:20px 0}
+.picks,.floes,.feet{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px auto}
+.picks button,.floes button,.feet button{flex:0 1 45%;width:45%;padding:14px 4px;min-height:64px;overflow-wrap:anywhere;margin:3px;border-radius:18px}
+.party button:disabled{opacity:1;color:white;background:#3e2779;cursor:default}
+.party .floes button{background:linear-gradient(145deg,#fff,#68e3ff);box-shadow:0 6px #257fc9;color:#102d57;font-size:27px;border:0}
+.party .floes small{display:block;color:inherit;font-size:14px}
+.party .floes .sunken{background:#1e468a;color:white;transform:translateY(10px) rotate(-5deg)}
+.party .feet button{height:19vh;font-size:23px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#lie9{width:95%;max-width:460px}
+#hint9{color:#ffdd42;font-size:22px}
+.races>div{display:flex;align-items:center;height:6.3vh;margin:5px auto;background:#180c4580;padding:5px;border-radius:10px}
+.races label{width:22%;overflow:hidden;text-overflow:ellipsis;color:white;font-size:clamp(13px,2.6vh,24px)}
+.races b{width:10%}
+.iceLane{position:relative;flex:1;margin:0 4.5vh 0 1vh;height:12px;border-radius:8px;background:linear-gradient(90deg,#556cde,#74ebfa)}
+.iceLane:after{content:'🏁';position:absolute;right:-1em;top:-.5em}
+.iceLane span{position:absolute;left:0;transition:left .12s,transform .13s;font-size:4vh;line-height:1;top:-1.8vh;margin-left:-1.6vh;z-index:1}
+#title .party button{font-size:2.6vh;padding:1vh;min-height:6vh;border:2px solid #a691ff;margin:.6vh}
+#title .party .floes button{flex-basis:30%;color:#142851}
+#title .party .floes .sunken{color:white}
+#title .party small{font-size:2.3vh}
+@keyframes pop9{from{transform:scale(.84)}to{transform:scale(1.1)}}
+@keyframes shake9{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
