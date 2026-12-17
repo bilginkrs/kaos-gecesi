@@ -33,7 +33,7 @@ function launch(r){
  if(arcade!==a||time()>=20000)return
  a.score=Math.min(1000,Math.max(0,a.score+delta))
  if(online)send()
- points.textContent=a.score+' puan';tone(delta>0?780:160,.24)
+ points.textContent=a.score+' puan'
  points.animate([{color:delta>0?'#6affbb':'#ff5368',transform:'scale(1.35)'},{transform:'scale(1)'}],330)
  raceUpdate(r)
  }

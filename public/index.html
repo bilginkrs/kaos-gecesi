@@ -1,15 +1,12 @@
-<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kaos Gecesi</title><link rel="stylesheet" href="/party.css"><script src="/party.js"></script><link rel="stylesheet" href="/snow.css"><link rel="stylesheet" href="/motion.css?v=8"><script src="/snow.js?v=8"></script>
+<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kaos Gecesi</title><link rel="stylesheet" href="/soundtrack.css"><script src="/soundtrack.js"></script><link rel="stylesheet" href="/party.css"><script src="/party.js"></script><link rel="stylesheet" href="/snow.css"><link rel="stylesheet" href="/motion.css?v=8"><script src="/snow.js?v=8"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:white;text-align:center;font:700 18px system-ui;background:radial-gradient(ellipse at top,#692bc2,transparent 65%),linear-gradient(#180935,#29094b 75%,#091738) fixed;min-height:100vh}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,#fff9 1px,transparent 2px) 0 0/87px 87px,radial-gradient(circle,#ffdf8666 2px,transparent 3px) 0 0/131px 131px;animation:snow 15s linear infinite;z-index:-1}@keyframes snow{to{background-position:87px 261px,0 262px}}
 header{display:flex;align-items:center;justify-content:space-between;padding:12px 5%;font-size:13px;letter-spacing:2px;color:#ffe89c}main{width:min(94%,850px);margin:auto;padding:1vh 0 50px}h1{font:italic 1000 clamp(52px,11vw,104px)/.94 system-ui;letter-spacing:-.06em;color:#ffdf54;text-shadow:0 5px #eb6411,0 10px #94085a,0 15px 20px #12022d;transform:rotate(-5deg);margin:4vh 0}h1 span{color:white}h2{font-size:clamp(24px,4vw,44px);margin:20px auto;line-height:1.16}small,label{color:#bffdfb;font-size:14px}button,input{font:800 18px system-ui;border-radius:19px;padding:14px 17px;margin:6px 3px;max-width:95%;border:2px solid #ffffff55;touch-action:manipulation}button{color:#fff;background:linear-gradient(#955aff,#5923c3);box-shadow:0 5px #310b7a;cursor:pointer}button:active{transform:translateY(4px)}button:disabled{opacity:.34}.go,.selected{background:linear-gradient(#ffe780,#ffb318);color:#331042;box-shadow:0 5px #ce5428}input{text-align:center;color:#381560;width:210px}section{background:#190936cf;border:2px solid #ba91ff44;border-radius:28px;margin:16px auto;padding:14px;box-shadow:0 16px 40px #11032566}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.face{background-image:url(heroes.webp);background-size:300% 200%;display:inline-block;width:100%;aspect-ratio:2/3;border-radius:16px;vertical-align:middle}.hero{padding:0;width:100%;margin:0;overflow:hidden}.team{max-width:540px;margin:auto;display:flex;align-items:center;justify-content:center}.team i{width:31%;animation:bob 2s ease-in-out infinite}.team i:nth-child(2){width:36%;animation-delay:-1s}@keyframes bob{50%{transform:translateY(-8px)}}.row{display:flex;align-items:center;gap:10px;padding:5px;font-size:clamp(15px,2.5vw,24px)}.row i{width:42px}.row b{margin-left:auto;color:#ffdb57}.answers{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative}.answers button{width:100%;min-height:94px;margin:4px 0;overflow-wrap:anywhere}.answers button:nth-child(1){background:#ce235b}.answers button:nth-child(2){background:#125ec7}.answers button:nth-child(3){background:#08786f}.answers button:nth-child(4){background:#9036c7}#ice{position:absolute;inset:0;background:#bcfafff5;color:#204677;display:grid;place-content:center;font-size:24px;border-radius:20px;touch-action:manipulation}.spin{animation:spin 1.5s infinite alternate ease-in-out}@keyframes spin{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}#clock{color:#ffe072;font-size:28px}img{width:156px;border-radius:14px}#warn{color:#ffe072}header button{padding:6px;font-size:14px}progress{accent-color:#ffc91a;width:24%}@media(min-width:700px){.grid{grid-template-columns:repeat(6,1fr)}.answers button{font-size:26px;min-height:120px}.row i{width:50px}}
 </style><link rel="stylesheet" href="/arena.css">
-<link rel="stylesheet" href="/show.css"><script src="/show.js?v=8"></script><link rel="stylesheet" href="/modes.css"><header><span id=role>❄ 2027 • YILBAŞI</span><button id=full onclick="fullscreen()">⛶ Tam ekran</button> <small id=net></small><button id=sound onclick="audio()">♫ Ses aç</button></header>
+<link rel="stylesheet" href="/show.css"><script src="/show.js?v=8"></script><link rel="stylesheet" href="/modes.css"><header><span id=role>❄ 2027 • YILBAŞI</span><button id=full onclick="fullscreen()">⛶ Tam ekran</button> <small id=net></small><span id="mixBox" class=""><button id="sound" onclick="Music.toggle()">♫ Ses aç</button><button aria-label="Ses ayarları" onclick="var m=document.getElementById('mix');m.hidden=!m.hidden">Ayar</button><span id="mix" hidden><label>Müzik<input id="bgVol" type="range" value="40" oninput="Music.levels()"></label><label>Efektler<input id="fxVol" type="range" value="65" oninput="Music.levels()"></label></span></span></header>
 <div id=warn></div><main id=app><h2>Kaos Gecesi</h2><a href="/tv" style="color:white;font-size:28px">TV modunu doğrudan aç</a><noscript>JavaScript kapalı.</noscript></main>
 <script src="/arena.js?v=61"></script><script>
-let ctx,on=false,k=0
-function tone(f,d=.5,g=.06){if(!ctx||!on)return;let o=ctx.createOscillator(),a=ctx.createGain();o.frequency.value=f;a.gain.value=g;a.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+d);o.connect(a).connect(ctx.destination);o.start();o.stop(ctx.currentTime+d)}
-function audio(){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();on=!on;sound.textContent=on?'♫ Sustur':'♫ Ses aç';tone(880)}
-setInterval(()=>{if(!on)return;let m=[76,76,76,0,76,76,76,0,76,79,72,74,76,0,0,0,77,77,77,77,77,76,76,76,76,74,74,76,74,0,79,0],n=m[k%32];if(n)tone(440*2**((n-69)/12),.6,.024);if(k%4===0)tone([131,131,131,131,175,131,147,196][k%32/4],.8,.036);k++},295)
+function tone(f,d,v){Music.tone(f,d,v)}
 function getId(){
  try{if(/^[a-f0-9]{32}$/.test(localStorage.kid))return localStorage.kid}catch(e){}
  const bytes=crypto.getRandomValues(new Uint8Array(16))
@@ -31,7 +28,7 @@ function home(){
  <button class="go" onclick="send('new','tv')"><span>📺</span>TV Modu<small>Ortak ekranı aç, telefonlarla katıl</small></button>
  <button onclick="joinMenu()"><span>🎮</span>Oyuna Katıl<small>Altı haneli oda kodunu gir</small></button>
  <button onclick="send('new','phone')"><span>📱</span>Sadece Telefon Modu<small>Oda kur ve arkadaşlarını davet et</small></button>
- </div><small>2–6 oyuncu • Çevrim içi • v0.9 • <a href="/tv" style="color:white">TV hızlı giriş</a></small>`
+ </div><small>2–6 oyuncu • Çevrim içi • v0.9.1 • <a href="/tv" style="color:white">TV hızlı giriş</a></small>`
 }
 function joinMenu(){
  document.body.dataset.role='join'
@@ -76,15 +73,15 @@ function connect(){
  }
 }
 function receive(r,cmd){
- if(r.frame){if(r.rev===rev)Snow.frame(r.frame);return}
+ if(r.frame){if(r.rev===rev){Snow.frame(r.frame);Music.frame(r.frame)};return}
  if(r.error){warn.textContent=r.error;if(r.error==='Oda bulunamadı'){code='';socket&&socket.close();history.replaceState(null,'','/');home()}return}
  if(cmd==='new'){code=r.code;history.replaceState(null,'','/?'+code);seen=-1;connect()}
  if((r.seq||0)<seen)return
- seen=r.seq||0
+ seen=r.seq||0;Music.scene(r)
  if(cmd!=='poll'||warn.textContent.startsWith('Bağlantı'))warn.textContent=''
  until=Date.now()+r.left
  let signature=[r.rev,Party.signature(r),r.s==='vote'?false:r.locked,r.me,r.p.map(p=>p.i).join('')].join('/')
- if(signature!==key){if(rev!==r.rev)tone(r.s==='done'?1200:660);rev=r.rev;render(r);key=signature}
+ if(signature!==key){rev=r.rev;render(r);key=signature}
  Party.update(r);updateCast(r);if(r.s==='vote'&&r.locked)document.querySelectorAll('.doorway button').forEach(b=>b.disabled=true);if(r.s==='play'){if(r.mode==='snow')Snow.frame(r.iceFrame);else raceUpdate(r)}if(document.querySelector('#ready'))ready.textContent=r.ready+' / '+r.p.length+' hazır'
  }
 async function send(cmd='poll',v,at=rev){
@@ -157,6 +154,6 @@ setInterval(()=>{if(code&&!online&&!document.hidden)send()},1200)
 setInterval(()=>{let timer=document.querySelector('#clock');if(!timer)return
 let left=Math.max(0,Math.ceil((until-Date.now())/1000))
 if(timer.textContent==='⏱ '+left)return
-timer.textContent='⏱ '+left
-if(left<=3&&left>0&&timer.animate){tone(550+(3-left)*120,.14,.028);timer.animate([{transform:'scale(1.45)',color:'#fff'},{transform:'scale(1)'}],380)}},100)
+timer.textContent='⏱ '+left;Music.clock(left)
+if(left<=3&&left>0&&timer.animate){timer.animate([{transform:'scale(1.45)',color:'#fff'},{transform:'scale(1)'}],380)}},100)
 </script></html>

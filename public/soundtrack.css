@@ -1,0 +1,10 @@
+#mixBox{display:inline-block;position:relative;z-index:30;letter-spacing:normal;white-space:nowrap}
+[data-role=pad] #mixBox,#mix[hidden]{display:none!important}
+#mixBox button{font:bold 15px sans-serif;margin:0 2px;padding:9px;border-radius:14px;color:white;background:#422185;border:1px solid #bb99ff;box-shadow:none;min-width:0;width:auto}
+#mixBox :focus{outline:3px solid gold}
+#mix{position:absolute;right:0;top:110%;padding:14px;border:2px solid #bf9fff;border-radius:16px;background:#221444;color:white;font:bold 17px sans-serif;box-shadow:0 12px 25px #100c36}
+#mix label{display:block;text-align:left}
+#mix input{display:block;padding:0;margin:6px 0;width:205px;height:28px;accent-color:#ffc545}
+#mixBox.tv{float:right;margin-left:16px}
+#mixBox.tv button,#mixBox.tv label{font-size:2.6vh}
+@media(max-width:520px){#mixBox button{font-size:12px;padding:7px 5px}header{letter-spacing:normal!important;padding:10px 2%!important}}

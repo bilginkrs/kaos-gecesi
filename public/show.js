@@ -75,8 +75,6 @@ function scene(r){
  document.body.dataset.scene=s
  document.body.style.setProperty('--hue',r.n>12?336:[260,209,162,327,27,272,195][r.n%7])
  if(['lobby','done'].includes(s))return
- const jingles={intro:[392,494,587,784],show:[240,380,600],result:[523,659,784,1047],final:[392,523,659,784,1047],brief:[523,659,784]}
- ;(jingles[s]||[]).forEach((hz,i)=>setTimeout(()=>tone(hz,.35),160*i))
  if(s==='show'){
  let stage=document.querySelector('.stage')
  ;(r.shots||[]).forEach(([from,to,ice],i)=>{

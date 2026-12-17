@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kaos Gecesi • TV</title><link rel="stylesheet" href="/party.css"><script src="/party.js"></script>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kaos Gecesi • TV</title><link rel="stylesheet" href="/soundtrack.css"><script src="/soundtrack.js"></script><link rel="stylesheet" href="/party.css"><script src="/party.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:white;background:#200947;background:radial-gradient(ellipse at top,#6632b9,#1a073f);min-height:100vh;text-align:center;font:bold 3vh Arial,sans-serif}
 header{padding:3vh 4%;font-size:2.8vh;letter-spacing:.1em;text-align:left;color:#b8ffff}
@@ -21,7 +21,7 @@ button,a{display:inline-block;color:#fff;background:#462577;border:2px solid whi
 button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
 #note{color:#ffc974}#status{color:#cefdff;font-size:2.5vh}
 </style><link rel="stylesheet" href="/snow.css"><link rel="stylesheet" href="/motion.css?v=8"><script src="/snow.js?v=8"></script><script src="/cast.js?v=8"></script></head><body>
-<header>✦ KAOS GECESİ • TV • v0.9 <span id="room"></span></header>
+<header><span id="mixBox" class="tv"><button id="sound" onclick="Music.toggle()">♫ Ses aç</button><button aria-label="Ses ayarları" onclick="var m=document.getElementById('mix');m.hidden=!m.hidden">Ayar</button><span id="mix" hidden><label>Müzik<input id="bgVol" type="range" value="40" oninput="Music.levels()"></label><label>Efektler<input id="fxVol" type="range" value="65" oninput="Music.levels()"></label></span></span>✦ KAOS GECESİ • TV • v0.9.1 <span id="room"></span></header>
 <main><div id="note"></div><div id="title"><h1>Kaos Gecesi</h1>Oda açılıyor…</div>
 <noscript>Bu tarayıcıda JavaScript kapalı. Oyun için JavaScript'i etkinleştir.</noscript>
 <div id="bar"></div><div id="status"></div><div id="actions"></div></main>
@@ -32,12 +32,12 @@ button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
  function html(k,v){if(el(k).innerHTML!==v)el(k).innerHTML=v}
  function retry(){html('actions','<button onclick="location.reload()">Tekrar dene</button>');el('actions').firstChild.focus()}
  function title(v){html('title',v)}
- function timer(){if(el('sec'))el('sec').textContent=Math.max(0,Math.ceil((until-Date.now())/1000))+' sn'}
+ function timer(){if(el('sec')){var n=Math.max(0,Math.ceil((until-Date.now())/1000));el('sec').textContent=n+' sn';Music.clock(n)}}
  function view(r){
-  if(r.frame){if(r.rev===rev)Snow.frame(r.frame);return}
+  if(r.frame){if(r.rev===rev){Snow.frame(r.frame);Music.frame(r.frame)};return}
   if(r.error){el('note').textContent=r.error;retry();return}
   if(r.seq<seq)return
-  seq=r.seq;rev=r.rev;code=r.code;until=Date.now()+r.left
+  Music.scene(r);seq=r.seq;rev=r.rev;code=r.code;until=Date.now()+r.left
   el('room').textContent='ODA '+code
   el('note').textContent=''
   var p=r.p,s=r.s,game={snow:'Kartopu savaşı',catch:'Hediye yağmuru',pairs:'İkiz avı',sort:'Paket ekspresi',beat:'Çan zamanı',friends:'Aramızda kim?'}[r.mode]
@@ -60,7 +60,7 @@ button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
    else if(s==='final')t+='<h1>Final yarışı</h1>10 adıma ilk ulaşan kazanır!'
    else if(s==='done'){t='<h1>Şampiyon • '+r.winner+'</h1>';buttons='<button id="again">Rövanş</button>'}
    title(t);html('actions',buttons)
-   if(buttons){var b=el('actions').firstChild;b.onclick=function(){send(s==='done'?'reset':'start')};b.focus()}
+   if(buttons){var b=el('actions').firstChild;b.onclick=function(){send(s==='done'?'reset':'start')};if(!el("mixBox").contains(document.activeElement))b.focus()}
    html('bar',p.map(function(x,j){
     var win=s==='done'?x.name===r.winner:s==='result'&&x.gain>0
     var mood=win?'cheer':(s==='done'||s==='result')?'sad':s==='show'?(x.hit==='ice'?'frost':x.hit?'twist':''):''
