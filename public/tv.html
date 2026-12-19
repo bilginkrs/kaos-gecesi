@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kaos Gecesi • TV</title><link rel="stylesheet" href="/soundtrack.css"><script src="/soundtrack.js"></script><link rel="stylesheet" href="/party.css"><script src="/party.js?v=10"></script>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kaos Gecesi • TV</title><link rel="stylesheet" href="/soundtrack.css"><script src="/soundtrack.js"></script><link rel="stylesheet" href="/party.css"><script src="/party.js?v=12"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:white;background:#200947;background:radial-gradient(ellipse at top,#6632b9,#1a073f);min-height:100vh;text-align:center;font:bold 3vh Arial,sans-serif}
 header{padding:3vh 4%;font-size:2.8vh;letter-spacing:.1em;text-align:left;color:#b8ffff}
@@ -21,7 +21,7 @@ button,a{display:inline-block;color:#fff;background:#462577;border:2px solid whi
 button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
 #note{color:#ffc974}#status{color:#cefdff;font-size:2.5vh}
 </style><link rel="stylesheet" href="/snow.css"><link rel="stylesheet" href="/motion.css?v=8"><script src="/snow.js?v=8"></script><script src="/cast.js?v=8"></script></head><body>
-<header><span id="mixBox" class="tv"><button id="sound" onclick="Music.toggle()">♫ Ses aç</button><button aria-label="Ses ayarları" onclick="var m=document.getElementById('mix');m.hidden=!m.hidden">Ayar</button><span id="mix" hidden><label>Müzik<input id="bgVol" type="range" value="40" oninput="Music.levels()"></label><label>Efektler<input id="fxVol" type="range" value="65" oninput="Music.levels()"></label></span></span>✦ KAOS GECESİ • TV • v0.11 <span id="room"></span></header>
+<header><span id="mixBox" class="tv"><button id="sound" onclick="Music.toggle()">♫ Ses aç</button><button aria-label="Ses ayarları" onclick="var m=document.getElementById('mix');m.hidden=!m.hidden">Ayar</button><span id="mix" hidden><label>Müzik<input id="bgVol" type="range" value="40" oninput="Music.levels()"></label><label>Efektler<input id="fxVol" type="range" value="65" oninput="Music.levels()"></label></span></span>✦ KAOS GECESİ • TV • v0.12 <span id="room"></span></header>
 <main><div id="note"></div><div id="title"><h1>Kaos Gecesi</h1>Oda açılıyor…</div>
 <noscript>Bu tarayıcıda JavaScript kapalı. Oyun için JavaScript'i etkinleştir.</noscript>
 <div id="bar"></div><div id="status"></div><div id="actions"></div></main>
@@ -44,7 +44,7 @@ button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
   var sig=rev+'-'+p.length+'-'+Party.signature(r),final=r.n>12
   if(sig!==key){
    key=sig
-   var t='<div>'+(final?'FİNAL':'TUR '+r.n+' / 12')+(r.rep?' • '+r.rep+'/3 • '+(s==='result'?(r.bonus||'Bonus yok'):r.goal+' +200'):'')+' • <span id="sec"></span></div>',buttons=''
+   var t='<div>'+(final?'FİNAL '+(r.n-12)+'/3':'TUR '+r.n+' / 12')+(r.rep&&s!=='final'?' • '+(r.limit===1?'Tek deneme':r.rep+'/3')+' • '+(s==='result'?(r.bonus||'Bonus yok'):r.goal+' +200'):'')+' • <span id="sec"></span></div>',buttons=''
    if(s==='lobby'){
     t='<h1>Kaos Gecesi</h1><img id="qr" alt="QR" src="/qr?'+code+'"><div id="join">Telefonunla kodu okut<b>'+code+'</b>veya Oyuna Katıl menüsüne gir.</div>'
     buttons=p.length>=2?'<button id="start">Yarışmayı başlat</button>':''
@@ -57,7 +57,7 @@ button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
    else if(s==='play'&&r.mode==='snow')t+=Snow.field(r)
    else if(s==='brief'||s==='play')t+='<h1>'+game+'</h1>'+(s==='brief'?'Hazırlan, kurallar telefonunda!':'Canlı puanlar')
    else if(s==='result')t+='<h2>'+(r.report||r.answer||'Tur sonucu')+'</h2>'
-   else if(s==='final')t+='<h1>Final yarışı</h1>3 oyun × 3 deneme • En çok adım kazanır!'
+   else if(s==='final')t+='<h1>Final yarışı</h1>Bilgi Yarışması → Emoji Sineması → Blöf Ustası<br>Her biri tek deneme • En çok adım kazanır!'
    else if(s==='done'){t='<h1>Şampiyon • '+r.winner+'</h1>';buttons='<button id="again">Rövanş</button>'}
    title(t);html('actions',buttons)
    if(buttons){var b=el('actions').firstChild;b.onclick=function(){send(s==='done'?'reset':'start')};if(!el("mixBox").contains(document.activeElement))b.focus()}
@@ -72,7 +72,7 @@ button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
   el('bar').style.display=(r.party&&s!=='explain'&&s!=='pass'&&s!=='boom'&&s!=='clue'||s==='play'&&r.mode==='snow')?'none':''
   if(s==='play'&&r.mode==='snow'){Snow.frame(r.iceFrame);timer();return}
   p.forEach(function(x){
-   el('p'+x.i).textContent=s==='play'?(r.live[x.i]||0)+' puan':s==='lobby'?'Hazır':(final?x.steps+'/30':x.score+' puan')+(s==='result'?' (+'+x.gain+')':r.answered.indexOf(x.i)>=0?' ✓':'')
+   el('p'+x.i).textContent=s==='play'?(r.live[x.i]||0)+' puan':s==='lobby'?'Hazır':(final?x.steps+'/12':x.score+' puan')+(s==='result'?' (+'+x.gain+')':r.answered.indexOf(x.i)>=0?' ✓':'')
   })
   el('status').textContent=s==='lobby'?p.length+' / 6 oyuncu • '+(p.length<2?'En az 2 oyuncu gerekli':'İlk katılan telefon da başlatabilir'):r.ready?r.ready+' / '+p.length+' hazır':''
   timer()

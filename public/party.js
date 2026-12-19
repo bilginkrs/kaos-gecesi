@@ -18,7 +18,7 @@ var Party=(function(){
  if(s==='explain')out+='<div class="bigIcon">'+d[1]+'</div><p>'+d[2]+'</p>'
  else if(s==='pass'||s==='boom'){
  var icons=['★','❄','♥']
- out+='<small>PAKET '+g.round+' / 3 • '+g.passes+' pas</small><div class="parcel '+(s==='boom'?'boom':'')+'">'+(s==='boom'?'💥':'🎁')+'</div><h2>'+who(g.holder)+(s==='boom'?' yakalandı!':m===g.holder?' • Sıra sende!':' paketi tutuyor')+'</h2>'
+ out+='<small>TEK PAKET • '+g.passes+' pas</small><div class="parcel '+(s==='boom'?'boom':'')+'">'+(s==='boom'?'💥':'🎁')+'</div><h2>'+who(g.holder)+(s==='boom'?' yakalandı!':m===g.holder?' • Sıra sende!':' paketi tutuyor')+'</h2>'
  if(s==='pass'&&m===g.holder){
  if(g.index<3)out+='<div class="order">'+g.task.map(function(n,j){return '<span class="'+(j<g.index?'ok':j===g.index?'now':'')+'">'+icons[n]+'</span>'}).join('')+'</div><div class="keys">'+icons.map(function(x,j){return btn(x,j,false)}).join('')+'</div>'
  else out+='<p>Çabuk, kime göndereceksin?</p>'+targets()

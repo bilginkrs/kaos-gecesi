@@ -54,7 +54,7 @@ function stageHTML(r,kind=''){
  return '<div class="stage '+kind+'"><div class="village">'+landscape()+'</div><div class="lights"></div>'+cast(r)+'</div>'
 }
 function summit(r){
- return '<div class="summit">'+r.p.map(p=>'<div><label>'+p.name+'</label><div class="track"><i style="left:'+Math.min(100,p.steps*100/30)+'%">'+star(p.i)+'</i></div><b>'+p.steps+'</b></div>').join('')+'</div>'
+ return '<div class="summit">'+r.p.map(p=>'<div><label>'+p.name+'</label><div class="track"><i style="left:'+Math.min(100,p.steps*100/12)+'%">'+star(p.i)+'</i></div><b>'+p.steps+'</b></div>').join('')+'</div>'
 }
 function updateCast(r){
  for(let p of r.p){
@@ -88,6 +88,6 @@ function scene(r){
  })
  }
  if(r.n>12&&s==='result')document.querySelectorAll('.track i').forEach((el,i)=>{
- let p=r.p[i];el.animate([{left:Math.max(0,(p.steps-p.gain)*100/30)+'%'},{left:Math.min(100,p.steps*100/30)+'%'}],{duration:1400,easing:'ease-out'})
+ let p=r.p[i];el.animate([{left:Math.max(0,(p.steps-p.gain)*100/12)+'%'},{left:Math.min(100,p.steps*100/12)+'%'}],{duration:1400,easing:'ease-out'})
  })
 }

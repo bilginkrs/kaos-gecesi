@@ -7,6 +7,71 @@ for(let l of quiz.trim().split(/\r?\n/)){
  else if(l)bank[cat].push(l.split('|'))
 }
 
+for(const line of `#Perde açılıyor
+Yeşilçam’da Şaban karakteriyle özdeşleşen oyuncu kimdir?|Kemal Sunal|Şener Şen|Tarık Akan|Zeki Alasya
+Matrix’te Neo gerçeği öğrenmek için hangi renk hapı alır?|Kırmızı|Mavi|Yeşil|Sarı
+Eşkıya filminde Şener Şen’in canlandırdığı karakterin adı nedir?|Baran|Cumali|Berfo|Haydar
+Amélie’nin çalıştığı kafe hangi şehirdedir?|Paris|Brüksel|Lyon|Nice
+Kürk Mantolu Madonna’nın yazarı kimdir?|Sabahattin Ali|Sait Faik Abasıyanık|Yusuf Atılgan|Orhan Kemal
+#Dünya turu
+Kapadokya’daki Derinkuyu Yeraltı Şehri hangi ilimizdedir?|Nevşehir|Niğde|Aksaray|Kayseri
+İki kıtaya yayılan İstanbul’un Avrupa ve Asya yakalarını hangi boğaz ayırır?|İstanbul Boğazı|Çanakkale Boğazı|Cebelitarık Boğazı|Bering Boğazı
+İsviçre’deki Matterhorn Dağı hangi ülkenin sınırında yer alır?|İtalya|Avusturya|Almanya|Fransa
+Hangi başkent Tuna Nehri kıyısındadır?|Budapeşte|Prag|Varşova|Berlin
+Dünyanın en büyük adası hangisidir?|Grönland|Yeni Gine|Borneo|Sumatra
+#Ses aç
+Piyanoda iki siyah tuşluk grubun hemen solundaki beyaz tuş hangi notadır?|Do|Fa|Sol|Si
+Dudu albümü hangi sanatçıya aittir?|Tarkan|Kenan Doğulu|Mustafa Sandal|Serdar Ortaç
+Hangisi üflemeli bir çalgıdır?|Obua|Viyola|Arp|Viyolonsel
+Bohemian Rhapsody şarkısının sözlerini kim yazdı?|Freddie Mercury|Brian May|Roger Taylor|John Deacon
+Müzikte sesin giderek güçlenmesine ne denir?|Crescendo|Adagio|Staccato|Pizzicato
+#Bilim molası
+Hangi gezegenin Büyük Kırmızı Leke adı verilen dev bir fırtınası vardır?|Jüpiter|Satürn|Mars|Uranüs
+Deniz seviyesinde saf su kaç santigrat derecede donar?|0|4|10|−10
+Kimyasal simgesi K olan element hangisidir?|Potasyum|Kalsiyum|Karbon|Kobalt
+İnsan gözünde içeri giren ışık miktarını hangi renkli yapı ayarlar?|İris|Retina|Kornea|Göz merceği
+Ses hangi ortamda yayılamaz?|Tam boşluk|Su|Çelik|Hava
+#Tribün
+Basketbolda başarılı bir serbest atış kaç sayıdır?|1|2|3|4
+Teniste 40-40 durumuna ne denir?|Deuce|Ace|Love|Let
+Futbolda bir oyuncu aynı maçta üç gol atarsa buna ne denir?|Hat-trick|Ofsayt|Röveşata|Korner
+Futbolda penaltı noktası kale çizgisinden kaç metre uzaktadır?|11|9|10|12
+Bisiklette Fransa Turu genel klasman lideri hangi renk mayoyu giyer?|Sarı|Yeşil|Beyaz|Mavi
+#Sofrada
+İncecik açılan baklava hamuru katlarına ne denir?|Yufka|Lavaş|Bazlama|Pide
+Geleneksel pesto alla genovese sosunun ana yeşilliği hangisidir?|Fesleğen|Roka|Tere|Nane
+Tahin hangi tohumdan yapılır?|Susam|Keten|Haşhaş|Ayçiçeği
+Hangi baharat bir ağacın iç kabuğundan elde edilir?|Tarçın|Karabiber|Kimyon|Sumak
+Japon mutfağında suşinin dışına sarılan kurutulmuş yosunun adı nedir?|Nori|Wasabi|Miso|Tofu
+#Emoji
+🦈 🌊 🏖️ 🚤|Jaws|Titanik|Kayıp Balık Nemo|Su Dünyası
+🦖 🧬 🏝️ 🚙|Jurassic Park|King Kong|Godzilla|Buz Devri
+👨‍🚀 🥔 🔴 🪐|Marslı|Yıldızlararası|Yerçekimi|Armageddon
+🐼 🥋 🍜|Kung Fu Panda|Karate Kid|Madagaskar|Mulan
+👴 💍 🌋 🧝|Yüzüklerin Efendisi|Harry Potter|Narnia Günlükleri|Oz Büyücüsü
+🚢 🏴‍☠️ 🧭 💀|Karayip Korsanları|Titanik|Peter Pan|Moana
+🐠 🔍 🌊 🇦🇺|Kayıp Balık Nemo|Küçük Deniz Kızı|Köpekbalığı Hikâyesi|Luca
+👽 🚲 🌕 👦|E.T.|Uzay Yolu|Yıldız Savaşları|Avatar
+📞 😱 🔪 👻|Çığlık|Halka|Testere|Altıncı His
+🕶️ 💊 🔴 🔵 💻|Matrix|Başlangıç|Tron|Azınlık Raporu
+👠 🎃 🕛 🏰|Külkedisi|Pamuk Prenses|Uyuyan Güzel|Güzel ve Çirkin
+🏐 🏝️ 📦 ✈️|Yeni Hayat|Issız Adam|Kumsal|Terminal
+🚂 ❄️ 🎅 🎟️|Kutup Ekspresi|Karlar Ülkesi|Evde Tek Başına|Buz Devri
+🧹 🪄 ⚡ 👓|Harry Potter|Yüzüklerin Efendisi|Matilda|Fantastik Canavarlar`.split('\n')){
+ if(line.startsWith('#'))cat=line.slice(1)
+ else bank[cat].push(line.split('|'))
+}
+function repeats(r){
+ return r.n>12||['snow','gift','dash','pairs','spy','sort'].includes(r.mode)?1:3
+}
+function finalPoints(r,base){
+ const points=r.p.map(p=>base(p.i)+(p.i===r.first?200:0))
+ const ranks=[...new Set(points)].sort((a,b)=>b-a)
+ r.p.forEach((p,i)=>{
+  p.gain=points[i]?Math.max(1,3-ranks.indexOf(points[i])):0
+  p.steps+=p.gain
+ })
+}
 function stage(r,s,d=0){if(s==='result'){
  const winner=r.p.find(p=>p.i===r.first)
  if(winner&&r.n<=12){winner.gain+=200;winner.score+=200}
@@ -76,7 +141,7 @@ function iceFrame(r){
 const partyModes=['gift','dash','bluff','spy']
 const challenges=[
  ['Hangi hayvanın parmak izleri insanınkine çok benzer?','Koala','Panda','Lemur','Tembel hayvan'],
- ['Bir ahtapotun kaç kalbi vardır?','3','2','5','8'],
+ ['Bir salyangozun hareket ederken kullandığı kaslı organa ne denir?','Ayak','Palet','Sürgü','Taban'],
  ['İnsan vücudundaki en küçük kemiğin adı nedir?','Üzengi','Çekiç','Örs','Kaval'],
  ['Güneş sisteminde kendi ekseni etrafında en yavaş dönen gezegen hangisi?','Venüs','Merkür','Neptün','Mars'],
  ['Satrançta oyuna başlarken iki tarafın toplam kaç piyonu vardır?','16','12','8','24'],
@@ -140,7 +205,8 @@ function partyAdvance(r){
  const g=r.game,who=i=>r.p.find(p=>p.i===i).name
  function finish(report,points){
   r.report=report
-  for(const p of r.p){p.gain=Math.min(1000,points(p.i));p.score+=p.gain}
+  if(r.n>12)finalPoints(r,i=>Math.min(1000,points(i)))
+  else for(const p of r.p){p.gain=Math.min(1000,points(p.i));p.score+=p.gain}
   stage(r,'result',9)
  }
  switch(r.s){
@@ -176,28 +242,25 @@ function partyAdvance(r){
 
 function next(r){
  r.game=null
- if(!r.n||!r.rep||r.rep===3){r.n++;r.rep=1}else r.rep++
+ if(!r.n||!r.rep||r.rep>=repeats(r)){r.n++;r.rep=1}else r.rep++
  r.first=null;r.bonus='';r.votes={};r.p.forEach(p=>p.hit='');r.shots=[];r.news=[];r.mode=null;r.report=null;r.live={}
- const mode=r.n>12?['pairs','sort','beat'][r.n-13]:[null,r.screen==='tv'?'snow':'beat','gift',null,'dash','bluff','pairs','friends',null,r.p.length>=3?'spy':'sort','emoji','sort',null][r.n]
- if(mode && mode!=='emoji'){
-  r.mode=mode;if(partyModes.includes(mode))return partyStart(r);r.seed=Math.floor(Math.random()*1e8)
+ const mode=r.n>12?[null,'emoji','bluff'][r.n-13]:[null,r.screen==='tv'?'snow':'beat','gift',null,'dash','bluff','pairs','friends',null,r.p.length>=3?'spy':'sort','emoji','sort',null][r.n]
  if(r.n===13&&r.rep===1){
  let ranks=[...new Set(r.p.map(p=>p.score))].sort((a,b)=>b-a)
  r.p.forEach(p=>p.steps=Math.max(0,3-ranks.indexOf(p.score)))
  stage(r,'final',7);return}
-  if(mode==='sort')r.seed=r.seed-r.seed%3+r.rep-1
+ if(mode && mode!=='emoji'){
+  r.mode=mode;if(partyModes.includes(mode))return partyStart(r);r.seed=Math.floor(Math.random()*1e8)
  if(mode==='friends'){
    r.prompt=(r.prompts??=shuffle(['Kim yılbaşı geri sayımına uyuyakalır?','Kim yanlış partiye gidip orada arkadaş edinir?','Kim karaoke mikrofonunu sabaha kadar bırakmaz?','Kim bir yarışma programında sunucunun işini elinden alır?'])).pop()
    stage(r,'friends',16)
   }else stage(r,'brief',r.mode==='snow'?9:6)
   return
  }
- if(r.n>12)return ask(r)
  if(mode==="emoji"){r.q=r.mini.pop();r.opts=shuffle(r.q.slice(1));r.cat='Emoji sineması';stage(r,'ask',18);return}
  r.opts=shuffle(Object.keys(r.deck).filter(c=>r.deck[c].length)).slice(0,3);stage(r,'vote',8)
 }
 function ask(r){
- if(r.n>12)r.cat=pick(Object.keys(r.deck).filter(c=>r.deck[c].length))
  r.q=r.deck[r.cat].pop();r.opts=shuffle(r.q.slice(1));stage(r,'ask',r.n>12?10:16)
 }
 function advance(r){
@@ -235,15 +298,17 @@ function advance(r){
  }
  stage(r,'show',5);break
  case 'show':ask(r);break
- case 'final':stage(r,'brief',5);break
+ case 'final':r.opts=shuffle(Object.keys(r.deck).filter(c=>r.deck[c].length)).slice(0,3);stage(r,'vote',8);break
  case 'ask':
  r.first=r.order?.find(i=>r.opts[r.a[i]?.v]===r.q[1])
- let ok=r.p.filter(p=>r.opts[r.a[p.i]?.v]===r.q[1]).sort((x,y)=>r.a[x.i].time-r.a[y.i].time)
- r.p.forEach(p=>{let j=ok.indexOf(p);p.gain=j<0?0:r.n>12?Math.max(1,3-j):1000-50*Math.min(12,Math.floor(r.a[p.i].time/1000))
- if(r.n>12)p.steps+=p.gain;else p.score+=p.gain})
- r.winner=ok.find(p=>p.steps>=10)?.name
+ const correct=i=>r.opts[r.a[i]?.v]===r.q[1]
+ if(r.n>12)finalPoints(r,i=>correct(i)?1000-Math.min(999,r.order.indexOf(i)):0)
+ else for(const p of r.p){
+  p.gain=correct(p.i)?1000-50*Math.min(12,Math.floor(r.a[p.i].time/1000)):0
+  p.score+=p.gain
+ }
  stage(r,'result',6);break
- case 'result':if(r.n>=15&&r.rep===3){r.winner ||= [...r.p].sort((a,b)=>b.steps-a.steps||b.score-a.score)[0].name;stage(r,'done')}else next(r)
+ case 'result':if(r.n>=15){r.winner ||= [...r.p].sort((a,b)=>b.steps-a.steps||b.score-a.score)[0].name;stage(r,'done')}else next(r)
  }}
 function run(rooms,{progress,id,code,cmd,v,name,rev}){
  if(typeof id!=="string"||!/^[a-f0-9]{32}$/.test(id))throw Error('Kimlik geçersiz')
@@ -283,7 +348,7 @@ function run(rooms,{progress,id,code,cmd,v,name,rev}){
 function snapshot(r,id){
  let {p,s,n,opts,cat,news,winner,code}=r,host=id===r.host,me=r.keys[id]
  const goal={snow:'3 isabet',pairs:'6 çift',sort:'20 kart hatasız',beat:'500 puan',gift:'İlk doğru pas',dash:'40 adım',spy:'Ajanı bul',friends:'En çok oyu bil'}[r.mode]||'Doğru cevap'
- return {rep:r.rep,bonus:s==='result'?r.bonus:null,goal,party:partyView(r,me),iceFrame:icy(r)?iceFrame(r):undefined,screen:r.screen||'legacy',seq:r.seq||0,shots:r.shots,votes:s==="vote"?r.a:s==="door"?r.votes:null,answered:Object.keys(r.a).map(Number),mode:r.mode,seed:r.seed,live:r.live,report:r.report,prompt:r.prompt,code,host,me,p,s,n,opts,cat,news,winner,rev:r.rev,left:r.s==='pass'?0:r.end-Date.now(),question:r.q?.[0],answer:s==='result'&&!r.mode?r.q?.[1]:null,locked:r.a[me]!=null,ready:Object.keys(r.a).length}
+ return {limit:repeats(r),rep:r.rep,bonus:s==='result'?r.bonus:null,goal,party:partyView(r,me),iceFrame:icy(r)?iceFrame(r):undefined,screen:r.screen||'legacy',seq:r.seq||0,shots:r.shots,votes:s==="vote"?r.a:s==="door"?r.votes:null,answered:Object.keys(r.a).map(Number),mode:r.mode,seed:r.seed,live:r.live,report:r.report,prompt:r.prompt,code,host,me,p,s,n,opts,cat,news,winner,rev:r.rev,left:r.s==='pass'?0:r.end-Date.now(),question:r.q?.[0],answer:s==='result'&&!r.mode?r.q?.[1]:null,locked:r.a[me]!=null,ready:Object.keys(r.a).length}
 }
 export class Room {
  constructor(ctx){
