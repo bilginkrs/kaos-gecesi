@@ -21,7 +21,7 @@ button,a{display:inline-block;color:#fff;background:#462577;border:2px solid whi
 button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
 #note{color:#ffc974}#status{color:#cefdff;font-size:2.5vh}
 </style><link rel="stylesheet" href="/snow.css"><link rel="stylesheet" href="/motion.css?v=8"><script src="/snow.js?v=8"></script><script src="/cast.js?v=8"></script></head><body>
-<header><span id="mixBox" class="tv"><button id="sound" onclick="Music.toggle()">♫ Ses aç</button><button aria-label="Ses ayarları" onclick="var m=document.getElementById('mix');m.hidden=!m.hidden">Ayar</button><span id="mix" hidden><label>Müzik<input id="bgVol" type="range" value="40" oninput="Music.levels()"></label><label>Efektler<input id="fxVol" type="range" value="65" oninput="Music.levels()"></label></span></span>✦ KAOS GECESİ • TV • v0.10 <span id="room"></span></header>
+<header><span id="mixBox" class="tv"><button id="sound" onclick="Music.toggle()">♫ Ses aç</button><button aria-label="Ses ayarları" onclick="var m=document.getElementById('mix');m.hidden=!m.hidden">Ayar</button><span id="mix" hidden><label>Müzik<input id="bgVol" type="range" value="40" oninput="Music.levels()"></label><label>Efektler<input id="fxVol" type="range" value="65" oninput="Music.levels()"></label></span></span>✦ KAOS GECESİ • TV • v0.11 <span id="room"></span></header>
 <main><div id="note"></div><div id="title"><h1>Kaos Gecesi</h1>Oda açılıyor…</div>
 <noscript>Bu tarayıcıda JavaScript kapalı. Oyun için JavaScript'i etkinleştir.</noscript>
 <div id="bar"></div><div id="status"></div><div id="actions"></div></main>
@@ -51,7 +51,7 @@ button:focus,a:focus{background:#ffcf42;color:#210e43;outline:4px solid #fff}
    }else if(s==='intro')t='<h1>Sahne sizin!</h1>'
    else if(r.party)t=(s==='pass'?'<small>İlk doğru pas +200</small>':t)+Party.pane(r)
    else if(s==='vote'||s==='ask')t+='<h2>'+(s==='ask'?r.question:'Kapını seç')+'</h2><div>'+r.opts.map(function(x){return '<div class="option">'+x+'</div>'}).join('')+'</div>'
-   else if(s==='door'||s==='attack')t+='<h1>'+r.cat+'</h1>'+(s==='attack'?'Telefonundan hedefini seç!':'Kapı açılıyor!')
+   else if(s==='door'||s==='attack')t+='<h1>'+r.cat+'</h1>'+(s==='attack'?'❄️ Buz · 🌀 Sarsıntı · 💣 Bomba · 🟢 Balçık':'Kapı açılıyor!')
    else if(s==='show')t+='<h2>Kim kime ne yaptı?</h2>'+r.news.join(' • ')
    else if(s==='friends')t+='<h2>'+r.prompt+'</h2>Telefonundan oy ver'
    else if(s==='play'&&r.mode==='snow')t+=Snow.field(r)

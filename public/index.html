@@ -2,8 +2,18 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:white;text-align:center;font:700 18px system-ui;background:radial-gradient(ellipse at top,#692bc2,transparent 65%),linear-gradient(#180935,#29094b 75%,#091738) fixed;min-height:100vh}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,#fff9 1px,transparent 2px) 0 0/87px 87px,radial-gradient(circle,#ffdf8666 2px,transparent 3px) 0 0/131px 131px;animation:snow 15s linear infinite;z-index:-1}@keyframes snow{to{background-position:87px 261px,0 262px}}
 header{display:flex;align-items:center;justify-content:space-between;padding:12px 5%;font-size:13px;letter-spacing:2px;color:#ffe89c}main{width:min(94%,850px);margin:auto;padding:1vh 0 50px}h1{font:italic 1000 clamp(52px,11vw,104px)/.94 system-ui;letter-spacing:-.06em;color:#ffdf54;text-shadow:0 5px #eb6411,0 10px #94085a,0 15px 20px #12022d;transform:rotate(-5deg);margin:4vh 0}h1 span{color:white}h2{font-size:clamp(24px,4vw,44px);margin:20px auto;line-height:1.16}small,label{color:#bffdfb;font-size:14px}button,input{font:800 18px system-ui;border-radius:19px;padding:14px 17px;margin:6px 3px;max-width:95%;border:2px solid #ffffff55;touch-action:manipulation}button{color:#fff;background:linear-gradient(#955aff,#5923c3);box-shadow:0 5px #310b7a;cursor:pointer}button:active{transform:translateY(4px)}button:disabled{opacity:.34}.go,.selected{background:linear-gradient(#ffe780,#ffb318);color:#331042;box-shadow:0 5px #ce5428}input{text-align:center;color:#381560;width:210px}section{background:#190936cf;border:2px solid #ba91ff44;border-radius:28px;margin:16px auto;padding:14px;box-shadow:0 16px 40px #11032566}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.face{background-image:url(heroes.webp);background-size:300% 200%;display:inline-block;width:100%;aspect-ratio:2/3;border-radius:16px;vertical-align:middle}.hero{padding:0;width:100%;margin:0;overflow:hidden}.team{max-width:540px;margin:auto;display:flex;align-items:center;justify-content:center}.team i{width:31%;animation:bob 2s ease-in-out infinite}.team i:nth-child(2){width:36%;animation-delay:-1s}@keyframes bob{50%{transform:translateY(-8px)}}.row{display:flex;align-items:center;gap:10px;padding:5px;font-size:clamp(15px,2.5vw,24px)}.row i{width:42px}.row b{margin-left:auto;color:#ffdb57}.answers{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative}.answers button{width:100%;min-height:94px;margin:4px 0;overflow-wrap:anywhere}.answers button:nth-child(1){background:#ce235b}.answers button:nth-child(2){background:#125ec7}.answers button:nth-child(3){background:#08786f}.answers button:nth-child(4){background:#9036c7}#ice{position:absolute;inset:0;background:#bcfafff5;color:#204677;display:grid;place-content:center;font-size:24px;border-radius:20px;touch-action:manipulation}.spin{animation:spin 1.5s infinite alternate ease-in-out}@keyframes spin{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}#clock{color:#ffe072;font-size:28px}img{width:156px;border-radius:14px}#warn{color:#ffe072}header button{padding:6px;font-size:14px}progress{accent-color:#ffc91a;width:24%}@media(min-width:700px){.grid{grid-template-columns:repeat(6,1fr)}.answers button{font-size:26px;min-height:120px}.row i{width:50px}}
+.sab{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,clamp(43px,13vw,64px));align-items:center;gap:4px;background:#241451;border-radius:16px;margin:6px auto;padding:5px}
+.sab strong{overflow-wrap:anywhere;font-size:15px}
+.sab button{font-size:23px;margin:0;padding:4px;height:46px;border-radius:12px}
+#trap{position:absolute;inset:0;z-index:6;border-radius:20px;overflow:hidden;display:grid;touch-action:none;user-select:none}
+.fuse{background:radial-gradient(#692232,#241126);align-content:center;gap:12px;border:3px solid #ff8050}
+#trap strong{color:#fff;font-size:20px}
+#trap.fuse button{width:25%;height:60px;min-height:0;font-size:24px;padding:0;margin:4px;border-top:7px solid white}
+.slime{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}
+.slime i{background:radial-gradient(ellipse at 35% 25%,#e5ff9a 4%,#b8ef37 10%,#6db312 49%,#286117 89%);transition:opacity .14s;border-radius:24%;transform:scale(1.12)}
+.slime strong{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#183912ed;padding:10px;border-radius:16px;pointer-events:none;white-space:nowrap}
 </style><link rel="stylesheet" href="/arena.css">
-<link rel="stylesheet" href="/show.css"><script src="/show.js?v=10"></script><link rel="stylesheet" href="/modes.css"><header><span id=role>❄ 2027 • YILBAŞI</span><button id=full onclick="fullscreen()">⛶ Tam ekran</button> <small id=net></small><span id="mixBox" class=""><button id="sound" onclick="Music.toggle()">♫ Ses aç</button><button aria-label="Ses ayarları" onclick="var m=document.getElementById('mix');m.hidden=!m.hidden">Ayar</button><span id="mix" hidden><label>Müzik<input id="bgVol" type="range" value="40" oninput="Music.levels()"></label><label>Efektler<input id="fxVol" type="range" value="65" oninput="Music.levels()"></label></span></span></header>
+<link rel="stylesheet" href="/show.css"><script src="/show.js?v=11"></script><link rel="stylesheet" href="/modes.css"><header><span id=role>❄ 2027 • YILBAŞI</span><button id=full onclick="fullscreen()">⛶ Tam ekran</button> <small id=net></small><span id="mixBox" class=""><button id="sound" onclick="Music.toggle()">♫ Ses aç</button><button aria-label="Ses ayarları" onclick="var m=document.getElementById('mix');m.hidden=!m.hidden">Ayar</button><span id="mix" hidden><label>Müzik<input id="bgVol" type="range" value="40" oninput="Music.levels()"></label><label>Efektler<input id="fxVol" type="range" value="65" oninput="Music.levels()"></label></span></span></header>
 <div id=warn></div><main id=app><h2>Kaos Gecesi</h2><a href="/tv" style="color:white;font-size:28px">TV modunu doğrudan aç</a><noscript>JavaScript kapalı.</noscript></main>
 <script src="/arena.js?v=10"></script><script>
 function tone(f,d,v){Music.tone(f,d,v)}
@@ -28,7 +38,7 @@ function home(){
  <button class="go" onclick="send('new','tv')"><span>📺</span>TV Modu<small>Ortak ekranı aç, telefonlarla katıl</small></button>
  <button onclick="joinMenu()"><span>🎮</span>Oyuna Katıl<small>Altı haneli oda kodunu gir</small></button>
  <button onclick="send('new','phone')"><span>📱</span>Sadece Telefon Modu<small>Oda kur ve arkadaşlarını davet et</small></button>
- </div><small>2–6 oyuncu • Çevrim içi • v0.10 • <a href="/tv" style="color:white">TV hızlı giriş</a></small>`
+ </div><small>2–6 oyuncu • Çevrim içi • v0.11 • <a href="/tv" style="color:white">TV hızlı giriş</a></small>`
 }
 function joinMenu(){
  document.body.dataset.role='join'
@@ -48,6 +58,39 @@ function tvLobby(r){
  <small>İlk katılan oyuncu da yarışı başlatabilir.</small></section></div>`
 }
 function choose(i){chosen=i;document.querySelectorAll('.hero').forEach((b,j)=>b.classList.toggle('selected',j===i))}
+function attacks(r,m){
+ return '<p>❄️ Buz · 🌀 Sarsıntı · 💣 Bomba · 🟢 Balçık</p><small>Rakibinin yanındaki simgeye dokun</small>'+r.p.filter(x=>x!==m).map(x=>'<div class="sab"><strong>'+x.name+'</strong>'+['❄️','🌀','💣','🟢'].map((icon,i)=>btn(icon,act(x.i+i*6))).join('')+'</div>').join('')
+}
+function trap(kind){
+ if(kind==='ice')return '<div id=ice onclick="crack()">❄️ Buzu kır • 4 kez dokun</div>'
+ if(kind==='bomb'){
+ const target=Math.floor(Math.random()*3)
+ return '<div id=trap class=fuse data-wire="'+target+'"><strong>💣 '+['A','B','C'][target]+' kablosunu kes!</strong><div>'+['A','B','C'].map((n,i)=>btn(n,'wire(this,'+i+')')).join('')+'</div></div>'
+ }
+ if(kind==='mud')return '<div id=trap class=slime>'+('<i></i>'.repeat(12))+'<strong>Balçığı sil • 0/8</strong></div>'
+ return ''
+}
+function wire(b,i){
+ const el=b.closest('#trap')
+ if(el.dataset.wait)return
+ if(+el.dataset.wire===i){Music.effect('join');el.remove();return}
+ el.dataset.wait=1;Music.effect('boom');let label=el.firstChild,old=label.textContent
+ label.textContent='💥 Patladı! 1 sn bekle'
+ setTimeout(()=>{delete el.dataset.wait;label.textContent=old;b.disabled=true},1000)
+}
+function mud(){
+ const el=document.querySelector('#trap.slime')
+ if(!el)return
+ let count=0
+ function wipe(e){
+ if(e.type==='pointermove'&&!e.buttons)return
+ const tile=document.elementFromPoint(e.clientX,e.clientY)
+ if(!tile||tile.parentNode!==el||tile.tagName!=='I'||tile.style.opacity)return
+ tile.style.opacity='0';tone(180+30*count,.12);el.lastChild.textContent='Balçığı sil • '+(++count)+'/8'
+ if(count===8){el.onpointermove=el.onpointerdown=null;Music.effect('join');setTimeout(()=>el.remove(),120)}
+ }
+ el.onpointerdown=el.onpointermove=wipe
+}
 function crack(){tone(250+ice*90);if(--ice===0)document.querySelector('#ice').remove();else document.querySelector('#ice').innerText='❄ '+ice+' kez dokun'}
 let socket=null,online=false,retry=0,reconnect,seen=-1,lastPacket=0
 function status(t){document.getElementById('net').textContent=t}
@@ -129,9 +172,9 @@ function render(r){
  else if(s==='brief'||s==='play'){h+=(s==='brief'||!m?stageHTML(r):'')+arena(r,m)}
  else if(s==='friends')h+='<p>ARAMIZDA KİM?</p><h2>'+r.prompt+'</h2><small>En çok oy alanı tahmin et • +600</small><section class="grid">'+p.map(x=>btn(face(x.i)+x.name,can?act(x.i):'')).join('')+'</section>'+wait
  else if(s==='vote'||s==='door')h+='<h2>'+(s==='door'?r.cat+' açılıyor!':'Kapını seç')+'</h2><div class="doorway">'+opts.map((x,i)=>btn(x,can&&s==='vote'?act(i):'',s==='door'?(x===r.cat?'opening':'closed'):'')).join('')+'</div>'+stageHTML(r)+(s==='vote'?wait:'')
- else if(s==='attack')h+='<h2>'+r.cat+'</h2>❄️ Dört dokunuşla çözülür<br>🌀 Şıkları sallar'+(can?'<section>'+p.filter(x=>x!==m).map(x=>'<div class=row>'+face(x.i)+x.name+'<b>'+btn('❄️',act(x.i))+btn('🌀',act(x.i+6))+'</b></div>').join('')+'</section>':stageHTML(r))+wait
+ else if(s==='attack')h+='<h2>'+r.cat+'</h2>'+(can?attacks(r,m):stageHTML(r))+wait
  else if(s==='show')h+='<h2>Kim kime ne yaptı?</h2>'+stageHTML(r)+r.news.map(x=>'<p>'+x+'</p>').join('')
- else if(s==='ask'){ice=4;h+=stageHTML(r)+'<p>'+r.cat+'</p><h2>'+r.question+'</h2><section class="answers '+(can&&m.hit==='spin'?'spin':'')+'">'+opts.map((x,i)=>btn(x,can?act(i):'')).join('')+(can&&m.hit==='ice'?'<div id=ice onclick="crack()">❄️ Buzu kır • 4 kez dokun</div>':'')+'</section>'+wait}
+ else if(s==='ask'){ice=4;h+=stageHTML(r)+'<p>'+r.cat+'</p><h2>'+r.question+'</h2><section class="answers '+(can&&m.hit==='spin'?'spin':'')+'">'+opts.map((x,i)=>btn(x,can?act(i):'')).join('')+(can?trap(m.hit):'')+'</section>'+wait}
  else if(s==='result')h+=(r.mode?'<p>★ '+(r.mode==='snow'?'Kartopu savaşı':Party.name(r.mode)||(modes[r.mode]||[])[0]||'Aramızda kim?')+'</p><h2>'+r.report:'<h2>✓ '+r.answer)+'</h2>'+'<div class=results>'+(f?summit(r):stageHTML(r))+board+'</div>'
  else if(s==='final')h+='<h2>Son yarış!</h2>3 oyun × 3 deneme. En çok adım kazanır. Her mini oyunda en yüksek puana 3, ikinciye 2, diğerlerine 1 adım. Eşit puanlar aynı adımı alır. Sıfır puan ilerletmez. Eşit adımda ana puan belirleyici.'+summit(r)
  else h='<h1>🏆<br>'+r.winner+'</h1><h2>Gecenin şampiyonu</h2>'+'<div class=results>'+stageHTML(r)+board+'</div>'+(host?btn('Rövanş','send(\'reset\')','go'):'')
@@ -146,7 +189,7 @@ function render(r){
  if(locked)h+='<p>✓ Seçimin kaydedildi</p>'
  if(host&&s!=='lobby'&&s!=='done')h+='<br>'+btn('Lobiye dön','if(confirm(\'Puanlar sıfırlansın mı?\'))send(\'reset\')','reset')
  document.body.classList.toggle('snowPad',!!(m&&s==='play'&&r.mode==='snow'))
- app.innerHTML=h;if(s==='pass')document.getElementById('clock').style.display='none';if(tv)app.querySelectorAll('.answers button,.grid button,.doorway button').forEach(b=>b.tabIndex=-1);scene(r); if(s==='play'&&r.mode==='snow')Snow.attach(r);else if(s==='play'&&m)launch(r); if(s==='result'||s==='done')celebrate()
+ app.innerHTML=h;mud();if(s==='ask'&&can&&['ice','mud','bomb'].includes(m.hit))document.querySelectorAll('.answers > button').forEach(b=>b.tabIndex=-1);if(s==='pass')document.getElementById('clock').style.display='none';if(tv)app.querySelectorAll('.answers button,.grid button,.doorway button').forEach(b=>b.tabIndex=-1);scene(r); if(s==='play'&&r.mode==='snow')Snow.attach(r);else if(s==='play'&&m)launch(r); if(s==='result'||s==='done')celebrate()
  if(document.querySelector('#nick')){nick.value=old;choose(chosen);if(typing)nick.focus({preventScroll:true})}
  if(!typing)window.scrollTo(0,0)
 }

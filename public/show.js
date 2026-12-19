@@ -77,14 +77,14 @@ function scene(r){
  if(['lobby','done'].includes(s))return
  if(s==='show'){
  let stage=document.querySelector('.stage')
- ;(r.shots||[]).forEach(([from,to,ice],i)=>{
+ ;(r.shots||[]).forEach(([from,to,k],i)=>{
  let src=stage.querySelector('[data-actor="'+from+'"]'),dst=stage.querySelector('[data-actor="'+to+'"]')
  if(!src||!dst)return
- let ball=document.createElement('div');ball.className='shot';ball.textContent=ice?'❄️':'🌀';stage.append(ball)
+ let ball=document.createElement('div');ball.className='shot';ball.textContent=['❄️','🌀','💣','🟢'][k];stage.append(ball)
  const x=src.offsetLeft,y=dst.offsetLeft,delay=i*360+180
  ball.animate([{left:x+'px',bottom:'32%',opacity:1},{left:(x+y)/2+'px',bottom:'73%',opacity:1},{left:y+'px',bottom:'32%',opacity:1}],{duration:710,delay})
  setTimeout(()=>{src.classList.add('cheer');tone(520,.2)},delay)
- setTimeout(()=>{dst.classList.add(ice?'frost':'twist');tone(135,.4)},delay+710)
+ setTimeout(()=>{dst.classList.add(k===0?'frost':'twist');k===2?Music.effect("boom"):tone(135,.4)},delay+710)
  })
  }
  if(r.n>12&&s==='result')document.querySelectorAll('.track i').forEach((el,i)=>{

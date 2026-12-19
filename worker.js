@@ -231,7 +231,7 @@ function advance(r){
  for(let p of shuffle(r.p)){
  let v=r.a[p.i];if(v==null)continue
  let t=r.p.find(x=>x.i===v%6)
- if(t&&!t.hit){t.hit=v<6?'ice':'spin';r.shots.push([p.i,t.i,v<6]);r.news.push(p.name+' '+(v<6?'❄️':'🌀')+' → '+t.name)}
+ if(t&&!t.hit){let k=Math.floor(v/6);t.hit=['ice','spin','bomb','mud'][k];r.shots.push([p.i,t.i,k]);r.news.push(p.name+' '+['❄️ Buz','🌀 Sarsıntı','💣 Bomba','🟢 Balçık'][k]+' → '+t.name)}
  }
  stage(r,'show',5);break
  case 'show':ask(r);break
@@ -273,7 +273,7 @@ function run(rooms,{progress,id,code,cmd,v,name,rev}){
  }
  if(cmd==='act'&&rev===r.rev&&me!=null&&r.a[me]==null&&Number.isInteger(v)&&v>=0){
  if(r.s==='friends'&&r.p.some(p=>p.i===v))r.a[me]=v
- if(r.s==='attack'&&v<12&&v%6!==me||r.s==='vote'&&v<3)r.a[me]=v
+ if(r.s==='attack'&&v<24&&v%6!==me&&r.p.some(x=>x.i===v%6)||r.s==='vote'&&v<3)r.a[me]=v
  if(r.s==='ask'&&v<4)r.a[me]={v,time:Date.now()-r.start}
  if(r.a[me]!=null)(r.order??=[]).push(me)
  if(Object.keys(r.a).length===r.p.length)r.end=Math.min(r.end,Date.now()+(r.s==='vote'?1700:850))
