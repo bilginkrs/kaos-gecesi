@@ -1,9 +1,8 @@
 var Party=(function(){
  var info={
- gift:['Patlayan Hediye','🎁','Üç simgeye gösterilen sırada bas, sonra paketi birine gönder. Yanlış tuş diziyi sıfırlar. Üç patlama var. Her kurtuluş 200, her pas 100 puan.'],
+ gift:['Patlayan Hediye','🎁','Üç simgeye gösterilen sırada bas, sonra paketi birine gönder. Yanlış tuş diziyi sıfırlar. Her denemede bir patlama var. Her kurtuluş 200, her pas 100 puan.'],
  dash:['Penguen Yarışı','🐧','Sol ile başla, iki ayağa sırayla bas. Aynı ayağı tekrarlarsan kayarsın. 40 adımda bitiş! İlk üçe 400, 250 ve 150 puan bonus.'],
- isle:['Batan Ada','🧊','Gizlice bir buz seç. Her dalgada bir buz batar. Sağlam buzda tek başına 200, paylaşırsan 100 puan. Beş dalga var.'],
- bluff:['Blöf Ustası','🎭','Soruyu okuyup inandırıcı bir yanlış cevap yaz. Doğruyu bulmak 500, kandırdığın her arkadaş 300 puan. Tur sınırı 1000.'],
+ bluff:['Blöf Ustası','🎭','Soruyu okuyup inandırıcı bir yanlış cevap yaz. Doğruyu bulmak 500, kandırdığın her arkadaş 300 puan. Bonustan önce sınır 1000.'],
  spy:['Aramızdaki Ajan','🕵️','Bir kişide farklı bir kelime var. Herkes sırayla sesli ipucu versin. Doğru tahmin 700 puan. Ajan kaçarsa 900 puan. Beraberlikte ajan kaçar.']
  }
  function el(id){return document.getElementById(id)}
@@ -27,11 +26,6 @@ var Party=(function(){
  }else if(s==='dash'){
  out+='<div class="races">'+ps.map(function(p){return '<div><label>'+p.name+'</label><div class="iceLane"><span id="bird'+p.i+'">🐧</span></div><b id="meters'+p.i+'">0</b></div>'}).join('')+'</div>'
  if(player)out+='<div id="hint9"></div><div class="feet"><button id="foot0" onpointerdown="Party.tap(0)">◀ Sol</button><button id="foot1" onpointerdown="Party.tap(1)">Sağ ▶</button></div>'
- }else if(s==='floes'||s==='sink'){
- out+='<p>Dalga '+g.round+' / 5 • '+(s==='sink'?(g.bad+1)+'. buz battı!':'Bir buz seç')+'</p><div class="floes">'+g.tiles.map(function(i){
- var names=ps.filter(function(p){return g.positions&&g.positions[p.i]===i}).map(function(p){return p.name}).join(' · ')
- return '<button class="'+(g.bad===i?'sunken':'')+'" '+(s==='floes'&&active?'onclick="Party.tap('+i+')"':'disabled')+'>'+(i+1)+'<small>'+names+'</small></button>'
- }).join('')+'</div>'
  }else if(s==='write'||s==='detect'){
  out+=prompt()
  if(s==='write')out+=active?'<form onsubmit="event.preventDefault();Party.submit()"><input id="lie9" maxlength="34" required autocomplete="off" placeholder="Yanlış bir cevap yaz"><br><button class="go">Blöfünü gönder</button></form>':'<p>Blöfler hazırlanıyor…</p>'
@@ -48,7 +42,7 @@ var Party=(function(){
  var g=r.party
  if(!g)return
  word=g.secret||''
- if(el('tally9'))el('tally9').textContent=['write','detect','suspect','floes'].indexOf(r.s)>=0?r.ready+' / '+r.p.length+' hazır':''
+ if(el('tally9'))el('tally9').textContent=['write','detect','suspect'].indexOf(r.s)>=0?r.ready+' / '+r.p.length+' hazır':''
  if(r.s!=='dash')return
  r.p.forEach(function(p){
  var b=el('bird'+p.i),n=r.live[p.i]||0

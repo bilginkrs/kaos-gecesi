@@ -1,11 +1,11 @@
-<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kaos Gecesi</title><link rel="stylesheet" href="/soundtrack.css"><script src="/soundtrack.js"></script><link rel="stylesheet" href="/party.css"><script src="/party.js"></script><link rel="stylesheet" href="/snow.css"><link rel="stylesheet" href="/motion.css?v=8"><script src="/snow.js?v=8"></script>
+<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kaos Gecesi</title><link rel="stylesheet" href="/soundtrack.css"><script src="/soundtrack.js"></script><link rel="stylesheet" href="/party.css"><script src="/party.js?v=10"></script><link rel="stylesheet" href="/snow.css"><link rel="stylesheet" href="/motion.css?v=8"><script src="/snow.js?v=8"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:white;text-align:center;font:700 18px system-ui;background:radial-gradient(ellipse at top,#692bc2,transparent 65%),linear-gradient(#180935,#29094b 75%,#091738) fixed;min-height:100vh}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,#fff9 1px,transparent 2px) 0 0/87px 87px,radial-gradient(circle,#ffdf8666 2px,transparent 3px) 0 0/131px 131px;animation:snow 15s linear infinite;z-index:-1}@keyframes snow{to{background-position:87px 261px,0 262px}}
 header{display:flex;align-items:center;justify-content:space-between;padding:12px 5%;font-size:13px;letter-spacing:2px;color:#ffe89c}main{width:min(94%,850px);margin:auto;padding:1vh 0 50px}h1{font:italic 1000 clamp(52px,11vw,104px)/.94 system-ui;letter-spacing:-.06em;color:#ffdf54;text-shadow:0 5px #eb6411,0 10px #94085a,0 15px 20px #12022d;transform:rotate(-5deg);margin:4vh 0}h1 span{color:white}h2{font-size:clamp(24px,4vw,44px);margin:20px auto;line-height:1.16}small,label{color:#bffdfb;font-size:14px}button,input{font:800 18px system-ui;border-radius:19px;padding:14px 17px;margin:6px 3px;max-width:95%;border:2px solid #ffffff55;touch-action:manipulation}button{color:#fff;background:linear-gradient(#955aff,#5923c3);box-shadow:0 5px #310b7a;cursor:pointer}button:active{transform:translateY(4px)}button:disabled{opacity:.34}.go,.selected{background:linear-gradient(#ffe780,#ffb318);color:#331042;box-shadow:0 5px #ce5428}input{text-align:center;color:#381560;width:210px}section{background:#190936cf;border:2px solid #ba91ff44;border-radius:28px;margin:16px auto;padding:14px;box-shadow:0 16px 40px #11032566}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.face{background-image:url(heroes.webp);background-size:300% 200%;display:inline-block;width:100%;aspect-ratio:2/3;border-radius:16px;vertical-align:middle}.hero{padding:0;width:100%;margin:0;overflow:hidden}.team{max-width:540px;margin:auto;display:flex;align-items:center;justify-content:center}.team i{width:31%;animation:bob 2s ease-in-out infinite}.team i:nth-child(2){width:36%;animation-delay:-1s}@keyframes bob{50%{transform:translateY(-8px)}}.row{display:flex;align-items:center;gap:10px;padding:5px;font-size:clamp(15px,2.5vw,24px)}.row i{width:42px}.row b{margin-left:auto;color:#ffdb57}.answers{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative}.answers button{width:100%;min-height:94px;margin:4px 0;overflow-wrap:anywhere}.answers button:nth-child(1){background:#ce235b}.answers button:nth-child(2){background:#125ec7}.answers button:nth-child(3){background:#08786f}.answers button:nth-child(4){background:#9036c7}#ice{position:absolute;inset:0;background:#bcfafff5;color:#204677;display:grid;place-content:center;font-size:24px;border-radius:20px;touch-action:manipulation}.spin{animation:spin 1.5s infinite alternate ease-in-out}@keyframes spin{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}#clock{color:#ffe072;font-size:28px}img{width:156px;border-radius:14px}#warn{color:#ffe072}header button{padding:6px;font-size:14px}progress{accent-color:#ffc91a;width:24%}@media(min-width:700px){.grid{grid-template-columns:repeat(6,1fr)}.answers button{font-size:26px;min-height:120px}.row i{width:50px}}
 </style><link rel="stylesheet" href="/arena.css">
-<link rel="stylesheet" href="/show.css"><script src="/show.js?v=8"></script><link rel="stylesheet" href="/modes.css"><header><span id=role>❄ 2027 • YILBAŞI</span><button id=full onclick="fullscreen()">⛶ Tam ekran</button> <small id=net></small><span id="mixBox" class=""><button id="sound" onclick="Music.toggle()">♫ Ses aç</button><button aria-label="Ses ayarları" onclick="var m=document.getElementById('mix');m.hidden=!m.hidden">Ayar</button><span id="mix" hidden><label>Müzik<input id="bgVol" type="range" value="40" oninput="Music.levels()"></label><label>Efektler<input id="fxVol" type="range" value="65" oninput="Music.levels()"></label></span></span></header>
+<link rel="stylesheet" href="/show.css"><script src="/show.js?v=10"></script><link rel="stylesheet" href="/modes.css"><header><span id=role>❄ 2027 • YILBAŞI</span><button id=full onclick="fullscreen()">⛶ Tam ekran</button> <small id=net></small><span id="mixBox" class=""><button id="sound" onclick="Music.toggle()">♫ Ses aç</button><button aria-label="Ses ayarları" onclick="var m=document.getElementById('mix');m.hidden=!m.hidden">Ayar</button><span id="mix" hidden><label>Müzik<input id="bgVol" type="range" value="40" oninput="Music.levels()"></label><label>Efektler<input id="fxVol" type="range" value="65" oninput="Music.levels()"></label></span></span></header>
 <div id=warn></div><main id=app><h2>Kaos Gecesi</h2><a href="/tv" style="color:white;font-size:28px">TV modunu doğrudan aç</a><noscript>JavaScript kapalı.</noscript></main>
-<script src="/arena.js?v=61"></script><script>
+<script src="/arena.js?v=10"></script><script>
 function tone(f,d,v){Music.tone(f,d,v)}
 function getId(){
  try{if(/^[a-f0-9]{32}$/.test(localStorage.kid))return localStorage.kid}catch(e){}
@@ -28,7 +28,7 @@ function home(){
  <button class="go" onclick="send('new','tv')"><span>📺</span>TV Modu<small>Ortak ekranı aç, telefonlarla katıl</small></button>
  <button onclick="joinMenu()"><span>🎮</span>Oyuna Katıl<small>Altı haneli oda kodunu gir</small></button>
  <button onclick="send('new','phone')"><span>📱</span>Sadece Telefon Modu<small>Oda kur ve arkadaşlarını davet et</small></button>
- </div><small>2–6 oyuncu • Çevrim içi • v0.9.1 • <a href="/tv" style="color:white">TV hızlı giriş</a></small>`
+ </div><small>2–6 oyuncu • Çevrim içi • v0.10 • <a href="/tv" style="color:white">TV hızlı giriş</a></small>`
 }
 function joinMenu(){
  document.body.dataset.role='join'
@@ -112,8 +112,8 @@ function render(r){
  const tv=r.screen==='tv'&&host,pad=r.screen==='tv'&&!host, captain=pad&&m&&m===p[0]
  document.body.dataset.role=tv?'tv':pad?'pad':'phone'
  document.getElementById('role').textContent=(tv?'📺 TV':pad?'🎮 Kumanda':'📱 Oda')+' • '+r.code
- let board='<section>'+[...p].sort((a,b)=>b.steps-a.steps||b.score-a.score).map(x=>'<div class=row>'+face(x.i)+x.name+(s==='result'&&r.mode==='friends'?' ('+x.votes+')':'')+(x.i===me?' ★':'')+(f?'<progress max=10 value='+x.steps+'></progress>':'')+'<b>'+(f?x.steps+'/10':x.score)+'</b>'+(s==='result'?'<small>+'+x.gain+'</small>':'')+'</div>').join('')+'</section>'
- let h='<small>'+(f?'FİNAL • '+(n-12)+'/12':'TUR '+n+'/12')+'</small> <span id=clock></span>',wait='<p id=ready></p>',can=m&&!locked
+ let board='<section>'+[...p].sort((a,b)=>b.steps-a.steps||b.score-a.score).map(x=>'<div class=row>'+face(x.i)+x.name+(s==='result'&&r.mode==='friends'?' ('+x.votes+')':'')+(x.i===me?' ★':'')+(f?'<progress max=30 value='+x.steps+'></progress>':'')+'<b>'+(f?x.steps+'/30':x.score)+'</b>'+(s==='result'?'<small>+'+x.gain+'</small>':'')+'</div>').join('')+'</section>'
+ let h='<small>'+(f?'FİNAL • '+(n-12)+'/3':'TUR '+n+'/12')+'</small> <span id=clock></span>',wait='<p id=ready></p>',can=m&&!locked
  if(s==='lobby'&&tv)h=tvLobby(r)
  else if(s==='lobby'){
  h='<h2>Oda '+code+'</h2>'+(p.length?stageHTML(r):'')
@@ -133,14 +133,15 @@ function render(r){
  else if(s==='show')h+='<h2>Kim kime ne yaptı?</h2>'+stageHTML(r)+r.news.map(x=>'<p>'+x+'</p>').join('')
  else if(s==='ask'){ice=4;h+=stageHTML(r)+'<p>'+r.cat+'</p><h2>'+r.question+'</h2><section class="answers '+(can&&m.hit==='spin'?'spin':'')+'">'+opts.map((x,i)=>btn(x,can?act(i):'')).join('')+(can&&m.hit==='ice'?'<div id=ice onclick="crack()">❄️ Buzu kır • 4 kez dokun</div>':'')+'</section>'+wait}
  else if(s==='result')h+=(r.mode?'<p>★ '+(r.mode==='snow'?'Kartopu savaşı':Party.name(r.mode)||(modes[r.mode]||[])[0]||'Aramızda kim?')+'</p><h2>'+r.report:'<h2>✓ '+r.answer)+'</h2>'+'<div class=results>'+(f?summit(r):stageHTML(r))+board+'</div>'
- else if(s==='final')h+='<h2>Son yarış!</h2>10 adıma ilk ulaşan kazanır. Her mini oyunda en yüksek puana 3, ikinciye 2, diğerlerine 1 adım. Eşit puanlar aynı adımı alır. Sıfır puan ilerletmez. En fazla 12 tur.'+summit(r)
+ else if(s==='final')h+='<h2>Son yarış!</h2>3 oyun × 3 deneme. En çok adım kazanır. Her mini oyunda en yüksek puana 3, ikinciye 2, diğerlerine 1 adım. Eşit puanlar aynı adımı alır. Sıfır puan ilerletmez. Eşit adımda ana puan belirleyici.'+summit(r)
  else h='<h1>🏆<br>'+r.winner+'</h1><h2>Gecenin şampiyonu</h2>'+'<div class=results>'+stageHTML(r)+board+'</div>'+(host?btn('Rövanş','send(\'reset\')','go'):'')
  if(pad&&m){
   if(s==='intro')h='<h2>Sahne sizin!</h2><p>Televizyona bak!</p>'
   if(s==='door')h='<h2>'+r.cat+'</h2><p>Kapı açılıyor…</p>'
   if(s==='result')h='<h2>+'+m.gain+(f?' adım':' puan')+'</h2><p>'+(r.mode?r.report:r.answer)+'</p>'+board
-  h='<div class="badge">'+face(m.i)+m.name+'<b>'+(r.mode==='snow'?'Toplam: ':'')+(f?m.steps+'/10':m.score+' puan')+'</b></div>'+h
+  h='<div class="badge">'+face(m.i)+m.name+'<b>'+(r.mode==='snow'?'Toplam: ':'')+(f?m.steps+'/30':m.score+' puan')+'</b></div>'+h
  }
+ if(r.rep&&s!=='done'&&s!=='lobby')h='<small>Deneme '+r.rep+'/3 • '+(s==='result'?(r.bonus||'Bonus yok'):r.goal+' +200')+'</small><br>'+h
  if(s==='lobby'||s==='done')h+='<a class="homeLink" href="/">Ana menü</a>'
  if(locked)h+='<p>✓ Seçimin kaydedildi</p>'
  if(host&&s!=='lobby'&&s!=='done')h+='<br>'+btn('Lobiye dön','if(confirm(\'Puanlar sıfırlansın mı?\'))send(\'reset\')','reset')

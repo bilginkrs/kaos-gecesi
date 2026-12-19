@@ -1,6 +1,5 @@
 let arcade=null
 const modes={
- catch:['Hediye yağmuru','Sepeti parmağınla kaydır. Hediyeleri yakala (+50), kömürden kaç (−50).','🎁'],
  pairs:['İkiz avı','Kartları hatırla. Kapandıklarında aynı iki karta dokun. Altı çifti bul, hız bonusu kazan.','🃏'],
  sort:['Paket ekspresi','Kartı doğru tarafa sürükle veya oka dokun. Her doğru +50, yanlış −50.','🛷'],
  beat:['Çan zamanı','Altın halka turkuaz çizgiye geldiğinde çana dokun. Her vuruşta tek şans!','🔔']
@@ -37,30 +36,6 @@ function launch(r){
  points.animate([{color:delta>0?'#6affbb':'#ff5368',transform:'scale(1.35)'},{transform:'scale(1)'}],330)
  raceUpdate(r)
  }
- if(r.mode==='catch'){
- box.innerHTML='<canvas width="720" height="660"></canvas>'
- let canvas=box.firstChild,c=canvas.getContext('2d'),x=180,stars=[]
- c.scale(2,2);c.textAlign='center';c.textBaseline='middle'
- box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);move(e)}
- function move(e){let rect=box.getBoundingClientRect();x=Math.min(321,Math.max(39,(e.clientX-rect.left)*360/rect.width))}
- box.onpointermove=move
- const drops=Array.from({length:36},(_,i)=>({x:32+random()*296,t:i*497,bad:i%4===2,used:false}))
- function gift(d,y){
- c.save();c.translate(d.x,y);c.rotate(.22*Math.sin(y/34))
- if(d.bad){c.fillStyle='#10162c';c.strokeStyle='#ff6348';c.lineWidth=3;c.beginPath();c.arc(0,0,17,0,7);c.fill();c.stroke();c.fillStyle='#ff996e';c.font='bold 22px sans-serif';c.fillText('×',0,0)}
- else{c.fillStyle='#ff3473';c.fillRect(-16,-12,32,27);c.fillStyle='#ff7299';c.fillRect(-19,-15,38,8);c.fillStyle='#ffe264';c.fillRect(-4,-15,8,30);c.strokeStyle='#ffe264';c.lineWidth=3;for(let s of [-1,1]){c.beginPath();c.ellipse(s*6,-19,7,4,s*-.5,0,7);c.stroke()}}
- c.restore()}
- frame=t=>{
- c.clearRect(0,0,360,330)
- for(let d of drops){
- let age=(t-d.t)/(2190-d.t*.042),y=365*age*age-30
- if(age<0||age>1.1||d.used)continue
- if(y>270&&y<305&&Math.abs(d.x-x)<49){score(d.bad?-50:50);d.used=true;stars.push({t,x:d.x,bad:d.bad})}else gift(d,y)
- }
- c.fillStyle='#13d5d1';c.beginPath();c.moveTo(x-39,290);c.lineTo(x+39,290);c.lineTo(x+28,319);c.lineTo(x-28,319);c.fill()
- c.fillStyle='#ffe365';c.fillRect(x-41,284,82,8)
- for(let z of stars)if(t-z.t<450){c.font='bold 22px system-ui';c.fillStyle=z.bad?'#ff796c':'#fff6a9';c.fillText(z.bad?'−50':'+50',z.x,257-(t-z.t)/7)}
- }}
  if(r.mode==='pairs'){
  let cards=mix([...('★●▲♥☀◆'.repeat(2))]),open=[],found=new Set(),lock=0
  box.classList.add('pairs')
@@ -92,6 +67,7 @@ function launch(r){
  let [left,right,...groups]=decks[r.seed%decks.length]
  let list=mix([].concat(...groups.map((g,j)=>g.split(' ').map(w=>[w.replace('_',' '),j]))))
  box.innerHTML='<div class="tile"></div><div class="arrows"><button>← '+left+'</button><button>'+right+' →</button></div>'
+ list=list.slice(0,20)
  let tile=box.firstChild,start=null,last=-500
  function paint(){tile.textContent=list.length?list[0][0]:'Bitti!';tile.style.transform=''}
  function fling(j){
